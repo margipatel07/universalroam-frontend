@@ -1,298 +1,333 @@
 /* ==========================================================================
-   UNIVERSALROAM.COM — EDITORIAL GEOGRAPHIC ROUTE MAP (js/map.js)
+   UNIVERSALROAM.COM — ROUTE PATH & RIDGE MAP (js/map.js)
+   Reference style: curved dashed trail, stop markers & labels, ridge silhouette
+   Theme: #06141B | #11212D | #253745 | #4A5C6A | #9BA8AB | #CCD0CF
    ========================================================================== */
 
 (function () {
-  const CANVAS_ID = 'roam-canvas-map';
-  const DATA_URL = 'data/dataplaces.json';
+  const canvas = document.getElementById('roam-canvas-map');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
 
-  const FALLBACK_PLACES = [
+  const routeStops = [
     {
-      id: 'patan-heritage',
-      title: 'Patan Stepwells & Heritage Walk',
+      id: 'patan-stepwells',
+      day: 'Stop 1',
+      title: 'Patan Stepwells & Lanes',
       location: 'Patan, Gujarat',
-      country: 'India',
-      lat: 23.8493,
-      lng: 72.1166,
-      status: 'published',
-      category: 'Heritage',
-      excerpt: 'Quiet morning routes through stepwells, craft lanes, and heritage architecture.',
-      estDailyBudgetInr: 1600
+      category: 'published',
+      categoryLabel: 'PUBLISHED STORY • HERITAGE',
+      dailyCost: 1600,
+      nx: 0.11,
+      ny: 0.68,
+      excerpt: 'Morning trail through carved stone stepwells, old lanes, and craft pockets.',
+      note: 'Start around 7:00 AM for calm light and cooler lanes; keep an easy half-day buffer.'
+    },
+    {
+      id: 'mumbai-seafront',
+      day: 'Stop 2',
+      title: 'South Mumbai Seafront',
+      location: 'Mumbai, Maharashtra',
+      category: 'published',
+      categoryLabel: 'PUBLISHED STORY • COASTAL WALK',
+      dailyCost: 2600,
+      nx: 0.29,
+      ny: 0.25,
+      excerpt: 'Coastal breeze, historic streets, and practical local transit pacing.',
+      note: 'Use rail/metro for longer hops and plan coastal walks closer to evening.'
+    },
+    {
+      id: 'matheran-ridge',
+      day: 'Stop 3',
+      title: 'Matheran Monsoon Ridge',
+      location: 'Matheran, Maharashtra',
+      category: 'published',
+      categoryLabel: 'PUBLISHED STORY • HILLS & TRAILS',
+      dailyCost: 2200,
+      nx: 0.47,
+      ny: 0.54,
+      excerpt: 'Vehicle-free ridge walks, forest shade, and misty valley viewpoints.',
+      note: 'Wear good-grip shoes and carry a light layer for mist and sudden showers.'
+    },
+    {
+      id: 'saputara-trail',
+      day: 'Stop 4',
+      title: 'Saputara Plateau & Trails',
+      location: 'Dang, Gujarat',
+      category: 'bucket-list',
+      categoryLabel: 'BUCKET LIST • HIGHLAND ROUTE',
+      dailyCost: 2000,
+      nx: 0.68,
+      ny: 0.34,
+      excerpt: 'Queued plateau route with forest overlooks and relaxed weekend pacing.',
+      note: 'Great for a 2–3 day weekend loop with early morning viewpoint walks.'
+    },
+    {
+      id: 'kutch-salt-trail',
+      day: 'Stop 5',
+      title: 'Kutch Horizon & Craft Loop',
+      location: 'Kutch, Gujarat',
+      category: 'bucket-list',
+      categoryLabel: 'BUCKET LIST • OPEN HORIZON',
+      dailyCost: 2400,
+      nx: 0.87,
+      ny: 0.44,
+      excerpt: 'Wide salt horizons, village craft stops, and open sunset views.',
+      note: 'Plan fuel, water, and stay bookings ahead during peak travel windows.'
     }
   ];
 
-  let placesData = [];
   let activeFilter = 'all';
-  let selectedPlace = null;
+  let selectedStopId = routeStops[0].id;
   let pinHitboxes = [];
 
-  const els = {
-    category: document.getElementById('inspector-category'),
-    title: document.getElementById('inspector-title'),
-    location: document.getElementById('inspector-location'),
-    excerpt: document.getElementById('inspector-excerpt'),
-    noteBtn: document.getElementById('inspector-blog-link'),
-    budgetBtn: document.getElementById('inspector-budget-btn'),
-    filterButtons: document.querySelectorAll('[data-map-filter]'),
-    routeStrip: document.getElementById('route-timeline-strip'),
-    storyBox: document.getElementById('story-reader-box'),
-    storyTitle: document.getElementById('story-reader-title'),
-    storyMeta: document.getElementById('story-reader-meta'),
-    storyBody: document.getElementById('story-reader-body'),
-    storyClose: document.getElementById('close-story-reader')
-  };
+  const inspectorCategory = document.getElementById('inspector-category');
+  const inspectorTitle = document.getElementById('inspector-title');
+  const inspectorLocation = document.getElementById('inspector-location');
+  const inspectorExcerpt = document.getElementById('inspector-excerpt');
+  const inspectorBlogLink = document.getElementById('inspector-blog-link');
+  const inspectorBudgetBtn = document.getElementById('inspector-budget-btn');
+  const timelineStrip = document.getElementById('route-timeline-strip');
+  const storyReaderBox = document.getElementById('story-reader-box');
+  const storyReaderTitle = document.getElementById('story-reader-title');
+  const storyReaderMeta = document.getElementById('story-reader-meta');
+  const storyReaderBody = document.getElementById('story-reader-body');
+  const closeStoryReaderBtn = document.getElementById('close-story-reader');
 
-  function getThemeColors() {
-    const s = getComputedStyle(document.documentElement);
-    return {
-      bg: s.getPropertyValue('--map-bg').trim() || '#0B1A24',
-      grid: s.getPropertyValue('--map-grid').trim() || 'rgba(155,168,171,0.12)',
-      land: s.getPropertyValue('--map-land').trim() || '#172A38',
-      stroke: s.getPropertyValue('--map-land-stroke').trim() || '#4A5C6A',
-      route: s.getPropertyValue('--map-route').trim() || '#9BA8AB',
-      text: s.getPropertyValue('--text-primary').trim() || '#CCD0CF',
-      muted: s.getPropertyValue('--text-muted').trim() || '#9BA8AB',
-      accent: s.getPropertyValue('--accent-primary').trim() || '#CCD0CF',
-      contrast: s.getPropertyValue('--accent-contrast').trim() || '#06141B'
-    };
+  function getVisibleStops() {
+    if (activeFilter === 'all') return routeStops;
+    return routeStops.filter((stop) => stop.category === activeFilter);
   }
 
-  function projectCoords(lat, lng, w, h) {
-    const minLng = 67.5, maxLng = 92.5;
-    const minLat = 7.5, maxLat = 35.5;
-    const x = ((lng - minLng) / (maxLng - minLng)) * (w - 110) + 55;
-    const y = h - (((lat - minLat) / (maxLat - minLat)) * (h - 90) + 45);
-    return { x, y };
+  function getSelectedStop() {
+    const visible = getVisibleStops();
+    return visible.find((s) => s.id === selectedStopId) || visible[0] || routeStops[0];
   }
 
-  function updateInspector(place) {
-    if (!place) return;
-    selectedPlace = place;
+  function updateInspector() {
+    const stop = getSelectedStop();
+    if (!stop) return;
+    selectedStopId = stop.id;
 
-    if (els.category) {
-      const badge = place.status === 'published' ? 'PUBLISHED GUIDE' : 'BUCKET LIST';
-      els.category.textContent = `${badge} • ${place.category || 'ROUTE'}`;
-    }
-    if (els.title) els.title.textContent = place.title;
-    if (els.location) els.location.textContent = `${place.location}${place.country ? `, ${place.country}` : ''}`;
-    if (els.excerpt) els.excerpt.textContent = place.excerpt;
+    if (inspectorCategory) inspectorCategory.textContent = `${stop.day} • ${stop.categoryLabel}`;
+    if (inspectorTitle) inspectorTitle.textContent = stop.title;
+    if (inspectorLocation) inspectorLocation.textContent = `${stop.location} • Est. ₹${stop.dailyCost.toLocaleString('en-IN')}/day`;
+    if (inspectorExcerpt) inspectorExcerpt.textContent = stop.excerpt;
 
-    if (els.routeStrip) {
-      els.routeStrip.querySelectorAll('.route-stop-btn').forEach((btn) => {
-        btn.classList.toggle('is-active', btn.getAttribute('data-place-id') === place.id);
-      });
-    }
+    renderTimelineStrip();
+    drawRouteMap();
   }
 
-  function renderRouteStrip(filtered) {
-    if (!els.routeStrip) return;
-    els.routeStrip.innerHTML = '';
+  function renderTimelineStrip() {
+    if (!timelineStrip) return;
+    const visible = getVisibleStops();
+    timelineStrip.innerHTML = '';
 
-    filtered.forEach((place, idx) => {
+    visible.forEach((stop) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `route-stop-btn ${selectedPlace && selectedPlace.id === place.id ? 'is-active' : ''}`;
-      btn.setAttribute('data-place-id', place.id);
+      btn.className = `route-stop-btn${stop.id === selectedStopId ? ' is-active' : ''}`;
       btn.innerHTML = `
-        <span class="eyebrow" style="margin-bottom: 4px;">STOP 0${idx + 1} • ${place.status === 'published' ? 'GUIDE' : 'BUCKET'}</span>
-        <div class="heading-md" style="font-size: 1rem;">${place.location}</div>
-        <div class="meta-text" style="margin-top: 2px;">${place.title}</div>
+        <span class="eyebrow" style="margin-bottom:4px;">${stop.day} • ${stop.location}</span>
+        <div class="heading-md" style="font-size:1rem;">${stop.title}</div>
+        <div class="meta-text" style="margin-top:4px;">₹${stop.dailyCost.toLocaleString('en-IN')} / day</div>
       `;
       btn.addEventListener('click', () => {
-        updateInspector(place);
-        drawMap();
+        selectedStopId = stop.id;
+        updateInspector();
       });
-      els.routeStrip.appendChild(btn);
+      timelineStrip.appendChild(btn);
     });
   }
 
-  function drawMap() {
-    const canvas = document.getElementById(CANVAS_ID);
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const rect = canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    const w = Math.max(300, rect.width || 680);
-    const h = Math.max(280, rect.height || 360);
-
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const c = getThemeColors();
-    ctx.fillStyle = c.bg;
-    ctx.fillRect(0, 0, w, h);
-
-    // Latitude / Longitude graticule lines
-    ctx.strokeStyle = c.grid;
-    ctx.lineWidth = 1;
-    for (let x = 40; x < w; x += 56) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-    }
-    for (let y = 40; y < h; y += 56) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-    }
-
-    // Geographic Peninsula & Northern Ridge Outline
-    const geoPoints = [
-      [27.5, 68.5], [24.2, 69.2], [22.8, 70.2], [20.9, 70.4],
-      [21.7, 72.6], [19.0, 72.8], [15.3, 73.8], [11.5, 75.5],
-      [8.2, 77.5], [10.3, 79.8], [15.8, 80.5], [19.8, 86.0],
-      [22.0, 88.2], [25.5, 89.5], [27.8, 88.5], [30.8, 79.2],
-      [34.2, 75.8], [32.2, 74.0]
-    ].map(([lat, lng]) => projectCoords(lat, lng, w, h));
-
-    ctx.fillStyle = c.land;
-    ctx.strokeStyle = c.stroke;
-    ctx.lineWidth = 1.6;
+  function drawRidgeLayer(width, height, peaks, fillColor) {
+    ctx.fillStyle = fillColor;
     ctx.beginPath();
-    geoPoints.forEach((pt, i) => {
-      if (i === 0) ctx.moveTo(pt.x, pt.y);
-      else ctx.lineTo(pt.x, pt.y);
+    ctx.moveTo(0, height);
+    peaks.forEach(([px, py]) => {
+      ctx.lineTo(width * px, height * py);
     });
+    ctx.lineTo(width, height);
     ctx.closePath();
     ctx.fill();
-    ctx.stroke();
+  }
 
-    // Subtle elevation contour lines inside landmass
-    ctx.strokeStyle = c.grid;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.ellipse(w * 0.43, h * 0.46, w * 0.14, h * 0.16, -0.2, 0, Math.PI * 2);
-    ctx.stroke();
+  function drawRouteMap() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const width = Math.max(320, rect.width || canvas.parentElement.clientWidth || 720);
+    const height = 360;
 
-    const filtered = placesData.filter((item) => activeFilter === 'all' || item.status === activeFilter);
-    renderRouteStrip(filtered);
-    pinHitboxes = [];
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const points = filtered
-      .filter((p) => typeof p.lat === 'number' && typeof p.lng === 'number')
-      .map((p) => ({ place: p, ...projectCoords(p.lat, p.lng, w, h) }));
+    // Dark slate backdrop matching reference #1000068160_3.jpg in theme palette
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+    bgGrad.addColorStop(0, '#06141B');
+    bgGrad.addColorStop(0.65, '#11212D');
+    bgGrad.addColorStop(1, '#182A38');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, width, height);
 
-    // Route curve connecting stops
+    // Layered mountain ridge silhouettes at bottom
+    drawRidgeLayer(width, height, [
+      [0.0, 0.86],
+      [0.12, 0.72],
+      [0.24, 0.81],
+      [0.38, 0.66],
+      [0.52, 0.78],
+      [0.69, 0.63],
+      [0.84, 0.75],
+      [1.0, 0.68]
+    ], '#182A38');
+
+    drawRidgeLayer(width, height, [
+      [0.0, 0.92],
+      [0.16, 0.80],
+      [0.31, 0.88],
+      [0.48, 0.74],
+      [0.63, 0.85],
+      [0.79, 0.72],
+      [1.0, 0.81]
+    ], '#253745');
+
+    drawRidgeLayer(width, height, [
+      [0.0, 0.97],
+      [0.2, 0.89],
+      [0.42, 0.94],
+      [0.67, 0.86],
+      [0.88, 0.93],
+      [1.0, 0.88]
+    ], '#06141B');
+
+    const visible = getVisibleStops();
+    if (!visible.length) return;
+
+    const points = visible.map((stop) => ({
+      stop,
+      x: width * stop.nx,
+      y: height * stop.ny
+    }));
+
+    // Curved dashed trail connecting stops
     if (points.length > 1) {
       ctx.save();
-      ctx.setLineDash([6, 5]);
-      ctx.strokeStyle = c.route;
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = '#9BA8AB';
       ctx.lineWidth = 1.8;
       ctx.beginPath();
-      points.forEach((pt, idx) => {
-        if (idx === 0) ctx.moveTo(pt.x, pt.y);
-        else ctx.lineTo(pt.x, pt.y);
-      });
+      ctx.moveTo(points[0].x, points[0].y);
+      for (let i = 1; i < points.length; i++) {
+        const prev = points[i - 1];
+        const curr = points[i];
+        const midX = (prev.x + curr.x) / 2;
+        const arcLift = (i % 2 === 1 ? -1 : 1) * 24;
+        const cp1x = midX;
+        const cp1y = prev.y + arcLift;
+        const cp2x = midX;
+        const cp2y = curr.y + arcLift;
+        ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, curr.x, curr.y);
+      }
       ctx.stroke();
       ctx.restore();
     }
 
+    // Stop nodes and labels
+    pinHitboxes = [];
     points.forEach((pt, idx) => {
-      const isSelected = selectedPlace && selectedPlace.id === pt.place.id;
-      const radius = isSelected ? 11 : 8.5;
+      const isSelected = pt.stop.id === selectedStopId;
 
       if (isSelected) {
+        ctx.fillStyle = 'rgba(204, 208, 207, 0.16)';
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 18, 0, Math.PI * 2);
-        ctx.fillStyle = c.grid;
+        ctx.arc(pt.x, pt.y, 15, 0, Math.PI * 2);
         ctx.fill();
       }
 
+      ctx.fillStyle = isSelected ? '#CCD0CF' : '#4A5C6A';
+      ctx.strokeStyle = '#CCD0CF';
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
-      ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = isSelected ? c.accent : c.land;
+      ctx.arc(pt.x, pt.y, isSelected ? 6.5 : 4.8, 0, Math.PI * 2);
       ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = isSelected ? c.text : c.route;
       ctx.stroke();
 
-      ctx.fillStyle = isSelected ? c.contrast : c.text;
-      ctx.font = '700 10px "Space Grotesk", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(String(idx + 1), pt.x, pt.y + 3.5);
+      // Label above or below point so text stays clean
+      const placeAbove = pt.y > height * 0.45;
+      const alignRight = pt.x > width * 0.80;
+      const textX = alignRight ? pt.x - 8 : pt.x + 8;
+      const line1Y = placeAbove ? pt.y - 24 : pt.y + 18;
+      const line2Y = line1Y + 14;
 
-      ctx.textAlign = 'left';
-      const label = (pt.place.location || '').split(',')[0];
-      ctx.fillStyle = isSelected ? c.text : c.muted;
-      ctx.font = isSelected ? '600 12px "Plus Jakarta Sans", sans-serif' : '500 11px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(label, pt.x + 14, pt.y + 4);
+      ctx.textAlign = alignRight ? 'right' : 'left';
+      ctx.font = '700 11px "Space Grotesk", sans-serif';
+      ctx.fillStyle = isSelected ? '#CCD0CF' : '#9BA8AB';
+      ctx.fillText(`${pt.stop.day} (${idx + 1})`, textX, line1Y);
 
-      pinHitboxes.push({ place: pt.place, x: pt.x, y: pt.y, r: 17 });
+      ctx.font = '500 11px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = isSelected ? '#CCD0CF' : 'rgba(204, 208, 207, 0.78)';
+      ctx.fillText(pt.stop.title, textX, line2Y);
+
+      pinHitboxes.push({ stopId: pt.stop.id, x: pt.x, y: pt.y, r: 22 });
     });
   }
 
-  async function loadPlaces() {
-    try {
-      const res = await fetch(DATA_URL, { cache: 'no-store' });
-      const json = await res.json();
-      placesData = Array.isArray(json) && json.length ? json : FALLBACK_PLACES;
-    } catch (_) {
-      placesData = FALLBACK_PLACES;
-    }
-    const first = placesData.find((p) => activeFilter === 'all' || p.status === activeFilter);
-    if (first) updateInspector(first);
-    drawMap();
-  }
+  canvas.addEventListener('click', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    const clickX = event.clientX - rect.left;
+    const clickY = event.clientY - rect.top;
 
-  document.addEventListener('DOMContentLoaded', () => {
-    loadPlaces();
-
-    const canvas = document.getElementById(CANVAS_ID);
-    if (canvas) {
-      canvas.addEventListener('click', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const hit = pinHitboxes.find((b) => Math.hypot(b.x - x, b.y - y) <= b.r);
-        if (hit) {
-          updateInspector(hit.place);
-          drawMap();
-        }
-      });
-    }
-
-    els.filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeFilter = btn.getAttribute('data-map-filter') || 'all';
-        els.filterButtons.forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        const first = placesData.find((p) => activeFilter === 'all' || p.status === activeFilter);
-        selectedPlace = first || null;
-        if (first) updateInspector(first);
-        drawMap();
-      });
+    const hit = pinHitboxes.find((box) => {
+      const dx = clickX - box.x;
+      const dy = clickY - box.y;
+      return Math.hypot(dx, dy) <= box.r;
     });
 
-    if (els.noteBtn && els.storyBox) {
-      els.noteBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (!selectedPlace) return;
-        if (els.storyTitle) els.storyTitle.textContent = selectedPlace.title;
-        if (els.storyMeta) {
-          els.storyMeta.textContent = `${selectedPlace.location} • ${selectedPlace.category || 'Route'} • Est. ₹${selectedPlace.estDailyBudgetInr || 2000}/day`;
-        }
-        if (els.storyBody) {
-          els.storyBody.textContent = `${selectedPlace.excerpt} Ready to expand into a full editorial post on universalroam.com whenever you publish the route guide.`;
-        }
-        els.storyBox.hidden = false;
-        els.storyBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
+    if (hit) {
+      selectedStopId = hit.stopId;
+      updateInspector();
     }
-
-    if (els.storyClose && els.storyBox) {
-      els.storyClose.addEventListener('click', () => { els.storyBox.hidden = true; });
-    }
-
-    if (els.budgetBtn) {
-      els.budgetBtn.addEventListener('click', () => {
-        if (!selectedPlace || !selectedPlace.estDailyBudgetInr) return;
-        const dailyInput = document.getElementById('calc-daily-cost');
-        if (dailyInput) {
-          dailyInput.value = selectedPlace.estDailyBudgetInr;
-          dailyInput.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-        document.getElementById('money-suite')?.scrollIntoView({ behavior: 'smooth' });
-      });
-    }
-
-    window.addEventListener('resize', drawMap);
-    window.addEventListener('universalroam:themechange', drawMap);
   });
+
+  document.querySelectorAll('[data-map-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-map-filter]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      activeFilter = btn.getAttribute('data-map-filter') || 'all';
+      updateInspector();
+    });
+  });
+
+  if (inspectorBlogLink) {
+    inspectorBlogLink.addEventListener('click', () => {
+      const stop = getSelectedStop();
+      if (!stop || !storyReaderBox) return;
+      storyReaderTitle.textContent = stop.title;
+      storyReaderMeta.textContent = `${stop.day} • ${stop.location}`;
+      storyReaderBody.textContent = stop.note;
+      storyReaderBox.hidden = false;
+    });
+  }
+
+  if (closeStoryReaderBtn && storyReaderBox) {
+    closeStoryReaderBtn.addEventListener('click', () => {
+      storyReaderBox.hidden = true;
+    });
+  }
+
+  if (inspectorBudgetBtn) {
+    inspectorBudgetBtn.addEventListener('click', () => {
+      const stop = getSelectedStop();
+      const dailyInput = document.getElementById('calc-daily-cost');
+      if (stop && dailyInput) {
+        dailyInput.value = stop.dailyCost;
+        dailyInput.dispatchEvent(new Event('input', { bubbles: true }));
+        document.getElementById('money-suite')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
+
+  window.addEventListener('resize', drawRouteMap);
+  updateInspector();
 })();
