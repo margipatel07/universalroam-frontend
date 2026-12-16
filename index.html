@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniversalRoam — Editorial Travel &amp; Interactive Roam Map</title>
+  <meta
+    name="description"
+    content="Minimalist dark-mode travel editorial, interactive blog map, trip budget & expense tools, and bucket lists for universalroam.com."
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet CSS for Interactive Roam Map -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+
+  <!-- Locked Theme Stylesheet -->
+  <link rel="stylesheet" href="css/csstheme.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="roam-header">
+    <nav class="roam-container roam-nav" aria-label="Primary Navigation">
+      <a href="#top" class="roam-brand">
+        <span>UniversalRoam</span>
+        <span class="roam-brand__tag">FIELD NOTES</span>
+      </a>
+
+      <ul class="roam-nav__links">
+        <li><a href="#roam-map">Roam Map</a></li>
+        <li><a href="#money-suite">Budget &amp; Split</a></li>
+        <li><a href="#bucket-list">Bucket List</a></li>
+        <li><a href="#partner-hub">Partners</a></li>
+      </ul>
+
+      <div class="roam-nav__actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="open-ai-drawer">
+          AI Assistant
+        </button>
+        <a href="#roam-map" class="btn btn-primary btn-sm">Explore Pins</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="roam-hero">
+      <div class="roam-hero__media" aria-hidden="true">
+        <img
+          src="assets/images/hero-cover.jpg"
+          alt=""
+          loading="eager"
+          onerror="this.style.display='none'"
+        />
+      </div>
+      <div class="roam-hero__scrim" aria-hidden="true"></div>
+
+      <div class="roam-container roam-hero__content">
+        <span class="eyebrow">UNIVERSALROAM.COM • CURATED ROUTES</span>
+        <h1 class="heading-xl">Quiet trails, real routes, and every story mapped.</h1>
+        <p class="lead-copy" style="margin-top: 16px;">
+          Click any pin on the interactive map to jump straight into published travel guides,
+          estimate trip costs, split group expenses, and curate your next route.
+        </p>
+
+        <div class="roam-hero__cta">
+          <a href="#roam-map" class="btn btn-primary">Open Blog Map</a>
+          <a href="#money-suite" class="btn btn-ghost">Trip Calculator &amp; Split</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Roam Map Section -->
+    <section id="roam-map" class="roam-section">
+      <div class="roam-container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">INTERACTIVE BLOG MAP</span>
+            <h2 class="heading-lg">Every destination pin opens its story directly.</h2>
+          </div>
+
+          <div class="map-toolbar" role="group" aria-label="Filter map pins">
+            <button type="button" class="chip-btn is-active" data-map-filter="all">
+              All Pins
+            </button>
+            <button type="button" class="chip-btn" data-map-filter="published">
+              Published Blogs
+            </button>
+            <button type="button" class="chip-btn" data-map-filter="bucket-list">
+              Bucket List
+            </button>
+          </div>
+        </div>
+
+        <div class="map-shell">
+          <div class="map-stage">
+            <div id="roam-blog-map" aria-label="Interactive travel blog map"></div>
+          </div>
+
+          <aside class="map-inspector" id="map-inspector" aria-live="polite">
+            <div>
+              <span class="eyebrow" id="inspector-category">DESTINATION PREVIEW</span>
+              <h3 class="heading-md" id="inspector-title">Select a pin on the map</h3>
+              <p class="meta-text" id="inspector-location" style="margin-top: 4px;">
+                Published guides &amp; planned spots
+              </p>
+              <p class="roam-card__excerpt" id="inspector-excerpt" style="margin-top: 12px;">
+                Click any marker to preview the travel note, open the full blog article,
+                or send its daily budget estimate into the calculator.
+              </p>
+            </div>
+
+            <div class="roam-hero__cta" style="margin-top: 0;">
+              <a
+                href="#roam-map"
+                id="inspector-blog-link"
+                class="btn btn-primary btn-sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Blog Story
+              </a>
+              <button type="button" id="inspector-budget-btn" class="btn btn-ghost btn-sm">
+                Use Daily Budget
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Money Suite: Budget Calculator, Expense Tracker & Room Split -->
+    <section id="money-suite" class="roam-section">
+      <div class="roam-container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">PLANNING &amp; MONEY SUITE</span>
+            <h2 class="heading-lg">Budget, track expenses, and split rooms cleanly.</h2>
+          </div>
+        </div>
+
+        <div class="suite-panel">
+          <div class="suite-tabs" role="tablist" aria-label="Travel money tools">
+            <button type="button" class="tab-btn is-active" data-tool-tab="budget">
+              Budget Calculator
+            </button>
+            <button type="button" class="tab-btn" data-tool-tab="expense">
+              Expense Tracker
+            </button>
+            <button type="button" class="tab-btn" data-tool-tab="split">
+              Room / Group Split
+            </button>
+          </div>
+
+          <!-- Tab 1: Budget Calculator -->
+          <div id="tool-budget" data-tool-panel="budget">
+            <div class="field-grid">
+              <div class="field-group">
+                <label for="calc-days">Days</label>
+                <input type="number" id="calc-days" class="roam-input" min="1" value="4" />
+              </div>
+              <div class="field-group">
+                <label for="calc-daily-cost">Est. Daily Cost (₹)</label>
+                <input
+                  type="number"
+                  id="calc-daily-cost"
+                  class="roam-input"
+                  min="0"
+                  value="2200"
+                />
+              </div>
+              <div class="field-group">
+                <label for="calc-transit">Transit &amp; Stay Buffer (₹)</label>
+                <input
+                  type="number"
+                  id="calc-transit"
+                  class="roam-input"
+                  min="0"
+                  value="3000"
+                />
+              </div>
+              <div class="field-group">
+                <label for="calc-travelers">Travelers</label>
+                <input
+                  type="number"
+                  id="calc-travelers"
+                  class="roam-input"
+                  min="1"
+                  value="2"
+                />
+              </div>
+            </div>
+
+            <div class="stat-strip">
+              <div class="stat-box">
+                <div class="stat-box__label">Estimated Total</div>
+                <div class="stat-box__value mono-num" id="calc-total-out">₹11,800</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box__label">Per Traveler</div>
+                <div class="stat-box__value mono-num" id="calc-per-person-out">₹5,900</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Expense Tracker -->
+          <div id="tool-expense" data-tool-panel="expense" hidden>
+            <div class="field-grid">
+              <div class="field-group">
+                <label for="expense-label">Expense Note</label>
+                <input
+                  type="text"
+                  id="expense-label"
+                  class="roam-input"
+                  placeholder="Train tickets, ridge cafe, stay"
+                />
+              </div>
+              <div class="field-group">
+                <label for="expense-amount">Amount (₹)</label>
+                <input
+                  type="number"
+                  id="expense-amount"
+                  class="roam-input"
+                  min="0"
+                  placeholder="1200"
+                />
+              </div>
+              <div class="field-group" style="justify-content: flex-end;">
+                <button type="button" id="add-expense-btn" class="btn btn-primary">
+                  Add Expense
+                </button>
+              </div>
+            </div>
+            <ul class="item-list" id="expense-list"></ul>
+          </div>
+
+          <!-- Tab 3: Room Split -->
+          <div id="tool-split" data-tool-panel="split" hidden>
+            <div class="field-grid">
+              <div class="field-group">
+                <label for="split-bill">Total Room / Group Bill (₹)</label>
+                <input
+                  type="number"
+                  id="split-bill"
+                  class="roam-input"
+                  min="0"
+                  value="4800"
+                />
+              </div>
+              <div class="field-group">
+                <label for="split-people">Split Between (People)</label>
+                <input
+                  type="number"
+                  id="split-people"
+                  class="roam-input"
+                  min="1"
+                  value="3"
+                />
+              </div>
+            </div>
+            <div class="stat-strip">
+              <div class="stat-box">
+                <div class="stat-box__label">Each Share</div>
+                <div class="stat-box__value mono-num" id="split-share-out">₹1,600</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bucket List Section -->
+    <section id="bucket-list" class="roam-section">
+      <div class="roam-container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">BUCKET LIST</span>
+            <h2 class="heading-lg">Routes &amp; stops queued for upcoming trips.</h2>
+          </div>
+        </div>
+
+        <div class="suite-panel">
+          <div class="field-grid">
+            <div class="field-group">
+              <label for="bucket-place-input">Add Destination or Trail</label>
+              <input
+                type="text"
+                id="bucket-place-input"
+                class="roam-input"
+                placeholder="e.g., Saputara monsoon walk"
+              />
+            </div>
+            <div class="field-group" style="justify-content: flex-end;">
+              <button type="button" id="add-bucket-btn" class="btn btn-primary">
+                Add to Bucket List
+              </button>
+            </div>
+          </div>
+          <ul class="item-list" id="bucket-list-items"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Affiliate / Partner Section -->
+    <section id="partner-hub" class="roam-section">
+      <div class="roam-container">
+        <div class="grid-2">
+          <div class="roam-card roam-card__body">
+            <span class="eyebrow">PARTNER &amp; AFFILIATE</span>
+            <h2 class="heading-md roam-card__title">Collaborate with UniversalRoam</h2>
+            <p class="roam-card__excerpt">
+              Stays, gear, and travel services aligned with calm, practical route guides can
+              connect through curated editorial placements.
+            </p>
+            <a href="#partner-apply" class="btn btn-ghost btn-sm">Partner Guidelines</a>
+          </div>
+
+          <div class="roam-card roam-card__body" id="partner-apply">
+            <span class="eyebrow">WORDPRESS INTEGRATION</span>
+            <h2 class="heading-md roam-card__title">Lightweight Frontend Architecture</h2>
+            <p class="roam-card__excerpt">
+              Built with clean static assets and JSON-backed map pins so shared hosting stays
+              fast while connecting to your WordPress posts.
+            </p>
+            <a href="#roam-map" class="btn btn-primary btn-sm">Back to Map</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-over AI Travel Assistant -->
+  <aside class="ai-drawer" id="ai-drawer" aria-label="AI Travel Assistant">
+    <div class="ai-drawer__head">
+      <div>
+        <span class="eyebrow" style="margin-bottom: 2px;">AI TRAVEL ASSISTANT</span>
+        <h2 class="heading-md">Route &amp; Trip Helper</h2>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="close-ai-drawer">Close</button>
+    </div>
+
+    <div class="ai-drawer__messages" id="ai-messages">
+      <div class="ai-msg ai-msg--assistant">
+        Ask for a quick itinerary outline, budget check, or destination note from UniversalRoam.
+      </div>
+    </div>
+
+    <form class="ai-drawer__foot" id="ai-form">
+      <input
+        type="text"
+        id="ai-input"
+        class="roam-input"
+        placeholder="Ask about a route or budget..."
+        autocomplete="off"
+      />
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="roam-footer">
+    <div class="roam-container roam-footer__inner">
+      <div class="roam-brand">
+        <span>UniversalRoam</span>
+        <span class="roam-brand__tag">universalroam.com</span>
+      </div>
+
+      <ul class="roam-footer__links">
+        <li><a href="#roam-map">Roam Map</a></li>
+        <li><a href="#money-suite">Budget &amp; Split</a></li>
+        <li><a href="#bucket-list">Bucket List</a></li>
+        <li><a href="#partner-hub">Partners</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS (Loaded once for map module) -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+
+  <!-- Modular JS Files (Added step by step in upcoming turns) -->
+  <script src="js/map.js"></script>
+  <script src="js/money-suite.js"></script>
+  <script src="js/bucket-ai.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
