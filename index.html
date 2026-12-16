@@ -32,12 +32,8 @@
       </ul>
 
       <div class="roam-nav__actions">
-        <div class="theme-switch" role="group" aria-label="Theme Switcher">
-          <button type="button" class="theme-btn is-active" data-set-theme="dark">Dark</button>
-          <button type="button" class="theme-btn" data-set-theme="light">Light</button>
-          <button type="button" class="theme-btn" data-set-theme="slate">Slate</button>
-        </div>
         <button type="button" class="btn btn-ghost btn-sm" id="open-ai-drawer">AI Assistant</button>
+        <a href="#roam-map" class="btn btn-primary btn-sm">Explore Pins</a>
       </div>
     </nav>
   </header>
@@ -50,8 +46,8 @@
           <span class="eyebrow">UNIVERSALROAM.COM • EDITORIAL ROUTES</span>
           <h1 class="heading-xl">Quiet trails, real routes, and every story mapped.</h1>
           <p class="lead-copy" style="margin-top: 16px;">
-            Explore route cards, an interactive destination map, trip budget &amp; expense tools,
-            and bucket lists across Dark, Light, and Slate themes.
+            Explore route stories, an interactive destination map, trip budget &amp; expense tools,
+            and bucket lists in one cohesive slate editorial layout.
           </p>
           <div class="roam-hero__cta">
             <a href="#featured-blogs" class="btn btn-primary">Explore Stories</a>
@@ -59,47 +55,48 @@
           </div>
         </div>
 
-        <!-- Default Atmospheric Scene Visual -->
+        <!-- Default Visual Scene (Replace anytime by placing assets/images/hero.jpg) -->
         <div class="hero-showcase">
           <div class="hero-showcase__art">
-            <svg viewBox="0 0 600 250" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <circle cx="465" cy="68" r="34" fill="currentColor" opacity="0.18" />
-              <path d="M0 175 L130 105 L240 160 L375 88 L600 165 L600 250 L0 250 Z" fill="currentColor" opacity="0.14" />
-              <path d="M0 205 Q180 145 360 192 T600 175 L600 250 L0 250 Z" fill="currentColor" opacity="0.22" />
-              <path d="M65 215 C190 175, 340 195, 515 125" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6" opacity="0.65" />
+            <img
+              src="assets/images/hero.jpg"
+              alt="UniversalRoam route horizon"
+              onerror="this.remove();"
+            />
+            <svg class="hero-showcase__fallback" viewBox="0 0 600 255" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <circle cx="470" cy="64" r="32" fill="#CCD0CF" opacity="0.18" />
+              <path d="M0 175 L125 102 L235 158 L375 82 L600 165 L600 255 L0 255 Z" fill="#253745" opacity="0.85" />
+              <path d="M0 206 Q190 148 360 194 T600 176 L600 255 L0 255 Z" fill="#06141B" opacity="0.9" />
+              <path d="M60 218 C195 175, 345 198, 520 120" fill="none" stroke="#9BA8AB" stroke-width="2" stroke-dasharray="6 6" opacity="0.6" />
             </svg>
           </div>
           <div class="hero-showcase__meta">
-            <span>Monsoon Ridge &amp; Coastal Routes</span>
+            <span>Ridge, Coast &amp; Heritage Routes</span>
             <span class="meta-text">universalroam.com</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Editorial Blog Cards Section (Replaceable blog images in assets/images/) -->
+    <!-- Editorial Blog Cards Section with Distinct Default Visuals -->
     <section id="featured-blogs" class="roam-section">
       <div class="roam-container">
         <div class="section-head">
           <div>
             <span class="eyebrow">FEATURED ROUTE STORIES</span>
-            <h2 class="heading-lg">Curated stories built for visual clarity.</h2>
+            <h2 class="heading-lg">Visual route cards ready from day one.</h2>
           </div>
         </div>
 
         <div class="blog-grid">
-          <!-- Blog Card 1: Put assets/images/blog-1.jpg anytime to replace default visual -->
+          <!-- Card 1: Hills & Trails (Swap with assets/images/blog-1.jpg anytime) -->
           <article class="editorial-card">
-            <div class="editorial-card__media">
-              <img
-                src="assets/images/blog-1.jpg"
-                alt="Matheran Ridge trail"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div style="display:none; width:100%; height:100%; padding:16px; flex-direction:column; justify-content:space-between;">
-                <span class="eyebrow">01 • HILLS &amp; TRAILS</span>
-                <strong class="heading-md">Matheran Monsoon Ridge</strong>
-              </div>
+            <div class="editorial-card__media editorial-card__media--ridge">
+              <img src="assets/images/blog-1.jpg" alt="Matheran Ridge trail" onerror="this.remove();" />
+              <svg class="editorial-card__fallback" viewBox="0 0 400 185" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <path d="M0 135 L95 72 L180 124 L295 54 L400 118 L400 185 L0 185 Z" fill="#4A5C6A" opacity="0.45" />
+                <path d="M0 155 Q150 112 400 148 L400 185 L0 185 Z" fill="#06141B" opacity="0.72" />
+              </svg>
             </div>
             <div class="editorial-card__body">
               <span class="eyebrow" style="margin-bottom:0;">01 • HILLS &amp; TRAILS</span>
@@ -111,47 +108,41 @@
             </div>
           </article>
 
-          <!-- Blog Card 2: Put assets/images/blog-2.jpg anytime to replace default visual -->
+          <!-- Card 2: Coastal Walk (Swap with assets/images/blog-2.jpg anytime) -->
           <article class="editorial-card">
-            <div class="editorial-card__media">
-              <img
-                src="assets/images/blog-2.jpg"
-                alt="South Mumbai coastal promenade"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div style="display:none; width:100%; height:100%; padding:16px; flex-direction:column; justify-content:space-between;">
-                <span class="eyebrow">02 • COASTAL WALK</span>
-                <strong class="heading-md">South Mumbai Seafront</strong>
-              </div>
+            <div class="editorial-card__media editorial-card__media--coast">
+              <img src="assets/images/blog-2.jpg" alt="South Mumbai coastal promenade" onerror="this.remove();" />
+              <svg class="editorial-card__fallback" viewBox="0 0 400 185" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <circle cx="310" cy="52" r="24" fill="#CCD0CF" opacity="0.16" />
+                <path d="M0 124 Q110 106 215 126 T400 120 L400 185 L0 185 Z" fill="#253745" opacity="0.75" />
+                <path d="M0 150 Q140 134 400 154 L400 185 L0 185 Z" fill="#06141B" opacity="0.82" />
+              </svg>
             </div>
             <div class="editorial-card__body">
               <span class="eyebrow" style="margin-bottom:0;">02 • COASTAL WALK</span>
               <h3 class="heading-md">South Mumbai Seafront</h3>
               <p class="editorial-card__excerpt">
-                Evening coastal air, classic architecture, and easy local transit stops.
+                Evening coastal air, classic architecture, and practical transit timing.
               </p>
               <a href="#roam-map" class="btn btn-ghost btn-sm">Locate on Map</a>
             </div>
           </article>
 
-          <!-- Blog Card 3: Put assets/images/blog-3.jpg anytime to replace default visual -->
+          <!-- Card 3: Heritage (Swap with assets/images/blog-3.jpg anytime) -->
           <article class="editorial-card">
-            <div class="editorial-card__media">
-              <img
-                src="assets/images/blog-3.jpg"
-                alt="Patan heritage stepwells"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div style="display:none; width:100%; height:100%; padding:16px; flex-direction:column; justify-content:space-between;">
-                <span class="eyebrow">03 • HERITAGE</span>
-                <strong class="heading-md">Patan Stepwells &amp; Lanes</strong>
-              </div>
+            <div class="editorial-card__media editorial-card__media--heritage">
+              <img src="assets/images/blog-3.jpg" alt="Patan heritage stepwells" onerror="this.remove();" />
+              <svg class="editorial-card__fallback" viewBox="0 0 400 185" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect x="65" y="42" width="270" height="100" rx="8" fill="none" stroke="#CCD0CF" stroke-width="1.2" opacity="0.25" />
+                <line x1="65" y1="76" x2="335" y2="76" stroke="#9BA8AB" stroke-width="1.2" opacity="0.25" />
+                <line x1="65" y1="108" x2="335" y2="108" stroke="#9BA8AB" stroke-width="1.2" opacity="0.25" />
+              </svg>
             </div>
             <div class="editorial-card__body">
               <span class="eyebrow" style="margin-bottom:0;">03 • HERITAGE</span>
               <h3 class="heading-md">Patan Stepwells &amp; Lanes</h3>
               <p class="editorial-card__excerpt">
-                Carved sandstone geometry, local craft heritage, and unhurried morning routes.
+                Carved stone geometry, local craft heritage, and unhurried morning routes.
               </p>
               <a href="#roam-map" class="btn btn-ghost btn-sm">Locate on Map</a>
             </div>
@@ -197,7 +188,6 @@
           </aside>
         </div>
 
-        <!-- Connected Route Stops Strip -->
         <div class="route-strip" id="route-timeline-strip" aria-label="Route stops"></div>
 
         <div class="suite-panel" id="story-reader-box" style="margin-top: 20px;" hidden>
@@ -214,7 +204,7 @@
       </div>
     </section>
 
-    <!-- Money Suite: Budget Calculator, Expense Tracker & Room Split -->
+    <!-- Money Suite -->
     <section id="money-suite" class="roam-section">
       <div class="roam-container">
         <div class="section-head">
@@ -343,7 +333,7 @@
             <span class="eyebrow">EDITORIAL STRUCTURE</span>
             <h2 class="heading-md">Designed to Grow With Your Routes</h2>
             <p class="editorial-card__excerpt">
-              Sections stay clean across Dark, Light, and Slate modes as you add new destinations and guides.
+              Sections stay clean and structured as you add new destinations and guides over time.
             </p>
             <a href="#bucket-list" class="btn btn-primary btn-sm">Open Bucket List</a>
           </div>
@@ -386,30 +376,6 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      const THEME_KEY = 'universalroam_theme_v1';
-      function applyTheme(theme) {
-        const chosen = ['dark', 'light', 'slate'].includes(theme) ? theme : 'dark';
-        if (chosen === 'dark') document.documentElement.removeAttribute('data-theme');
-        else document.documentElement.setAttribute('data-theme', chosen);
-
-        document.querySelectorAll('[data-set-theme]').forEach((btn) => {
-          btn.classList.toggle('is-active', btn.getAttribute('data-set-theme') === chosen);
-        });
-        try { localStorage.setItem(THEME_KEY, chosen); } catch (_) {}
-        window.dispatchEvent(new CustomEvent('universalroam:themechange', { detail: { theme: chosen } }));
-      }
-      document.addEventListener('DOMContentLoaded', () => {
-        let saved = 'dark';
-        try { saved = localStorage.getItem(THEME_KEY) || 'dark'; } catch (_) {}
-        applyTheme(saved);
-        document.querySelectorAll('[data-set-theme]').forEach((btn) => {
-          btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-set-theme')));
-        });
-      });
-    })();
-  </script>
   <script src="js/map.js"></script>
   <script src="js/money-suite.js"></script>
   <script src="js/bucket-ai.js"></script>
