@@ -33,7 +33,6 @@
     <nav class="roam-container roam-nav" aria-label="Primary Navigation">
       <a href="#top" class="roam-brand">
         <span>UniversalRoam</span>
-        <span class="roam-brand__tag">FIELD NOTES</span>
       </a>
 
       <ul class="roam-nav__links">
@@ -56,21 +55,50 @@
     <!-- Hero Section -->
     <section class="roam-hero">
       <div class="roam-hero__media" aria-hidden="true">
-        <img
-          src="assets/images/hero-cover.jpg"
-          alt=""
-          loading="eager"
-          onerror="this.style.display='none'"
-        />
+        <svg
+          viewBox="0 0 1440 800"
+          preserveAspectRatio="xMidYMid slice"
+          width="100%"
+          height="100%"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="roamSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#06141B" />
+              <stop offset="55%" stop-color="#11212D" />
+              <stop offset="100%" stop-color="#253745" />
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="800" fill="url(#roamSky)" />
+          <circle cx="1110" cy="210" r="150" fill="#4A5C6A" opacity="0.22" />
+          <path
+            d="M0 540 Q320 420 660 510 T1440 440 L1440 800 L0 800 Z"
+            fill="#11212D"
+            opacity="0.88"
+          />
+          <path
+            d="M0 610 Q420 500 840 590 T1440 530 L1440 800 L0 800 Z"
+            fill="#06141B"
+            opacity="0.92"
+          />
+          <path
+            d="M160 660 C430 565, 760 645, 1180 460"
+            fill="none"
+            stroke="#9BA8AB"
+            stroke-width="2"
+            stroke-dasharray="7 7"
+            opacity="0.45"
+          />
+        </svg>
       </div>
       <div class="roam-hero__scrim" aria-hidden="true"></div>
 
       <div class="roam-container roam-hero__content">
-        <span class="eyebrow">UNIVERSALROAM.COM • CURATED ROUTES</span>
+        <span class="eyebrow">UNIVERSALROAM.COM • QUIET ROUTES</span>
         <h1 class="heading-xl">Quiet trails, real routes, and every story mapped.</h1>
         <p class="lead-copy" style="margin-top: 16px;">
-          Click any pin on the interactive map to jump straight into published travel guides,
-          estimate trip costs, split group expenses, and curate your next route.
+          Click any pin on the interactive map to read destination notes,
+          estimate trip costs, split group expenses, and plan upcoming routes.
         </p>
 
         <div class="roam-hero__cta">
@@ -112,29 +140,43 @@
               <span class="eyebrow" id="inspector-category">DESTINATION PREVIEW</span>
               <h3 class="heading-md" id="inspector-title">Select a pin on the map</h3>
               <p class="meta-text" id="inspector-location" style="margin-top: 4px;">
-                Published guides &amp; planned spots
+                Travel guides &amp; planned spots
               </p>
               <p class="roam-card__excerpt" id="inspector-excerpt" style="margin-top: 12px;">
-                Click any marker to preview the travel note, open the full blog article,
+                Click any marker to preview the travel note, read the route summary,
                 or send its daily budget estimate into the calculator.
               </p>
             </div>
 
             <div class="roam-hero__cta" style="margin-top: 0;">
-              <a
-                href="#roam-map"
-                id="inspector-blog-link"
-                class="btn btn-primary btn-sm"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open Blog Story
+              <a href="#story-reader-box" id="inspector-blog-link" class="btn btn-primary btn-sm">
+                Read Route Note
               </a>
               <button type="button" id="inspector-budget-btn" class="btn btn-ghost btn-sm">
                 Use Daily Budget
               </button>
             </div>
           </aside>
+        </div>
+
+        <!-- In-page Route Note Box (avoids broken/404 external links) -->
+        <div
+          class="suite-panel"
+          id="story-reader-box"
+          style="margin-top: 24px;"
+          hidden
+        >
+          <div class="section-head" style="margin-bottom: 12px;">
+            <div>
+              <span class="eyebrow">ROUTE NOTE</span>
+              <h3 class="heading-md" id="story-reader-title">Route Title</h3>
+              <p class="meta-text" id="story-reader-meta" style="margin-top: 4px;"></p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="close-story-reader">
+              Close Note
+            </button>
+          </div>
+          <p class="roam-card__excerpt" id="story-reader-body" style="margin-bottom: 0;"></p>
         </div>
       </div>
     </section>
@@ -316,29 +358,28 @@
       <div class="roam-container">
         <div class="grid-2">
           <div class="roam-card roam-card__body">
-            <span class="eyebrow">PARTNER &amp; AFFILIATE</span>
-            <h2 class="heading-md roam-card__title">Collaborate with UniversalRoam</h2>
+            <span class="eyebrow">AFFILIATES &amp; COLLABORATIONS</span>
+            <h2 class="heading-md roam-card__title">Partners, Stays &amp; Gear</h2>
             <p class="roam-card__excerpt">
-              Stays, gear, and travel services aligned with calm, practical route guides can
-              connect through curated editorial placements.
+              Partners here means affiliate links, stays, and travel gear collaborations that fit
+              unhurried routes—added thoughtfully as partnerships grow.
             </p>
-            <a href="#partner-apply" class="btn btn-ghost btn-sm">Partner Guidelines</a>
+            <a href="#roam-map" class="btn btn-ghost btn-sm">Explore Routes</a>
           </div>
 
-          <div class="roam-card roam-card__body" id="partner-apply">
-            <span class="eyebrow">WORDPRESS INTEGRATION</span>
-            <h2 class="heading-md roam-card__title">Lightweight Frontend Architecture</h2>
+          <div class="roam-card roam-card__body">
+            <span class="eyebrow">SITE STRUCTURE</span>
+            <h2 class="heading-md roam-card__title">Built Around Your Routes</h2>
             <p class="roam-card__excerpt">
-              Built with clean static assets and JSON-backed map pins so shared hosting stays
-              fast while connecting to your WordPress posts.
+              Navigation and footer sections are set intentionally and grow as you add new
+              destinations and stories over time.
             </p>
-            <a href="#roam-map" class="btn btn-primary btn-sm">Back to Map</a>
+            <a href="#bucket-list" class="btn btn-primary btn-sm">Manage Bucket List</a>
           </div>
         </div>
       </div>
     </section>
   </main>
-
   <!-- Slide-over AI Travel Assistant -->
   <aside class="ai-drawer" id="ai-drawer" aria-label="AI Travel Assistant">
     <div class="ai-drawer__head">
@@ -370,10 +411,9 @@
   <!-- Footer -->
   <footer class="roam-footer">
     <div class="roam-container roam-footer__inner">
-      <div class="roam-brand">
+      <a href="#top" class="roam-brand">
         <span>UniversalRoam</span>
-        <span class="roam-brand__tag">universalroam.com</span>
-      </div>
+      </a>
 
       <ul class="roam-footer__links">
         <li><a href="#roam-map">Roam Map</a></li>
@@ -390,7 +430,7 @@
     crossorigin=""
   ></script>
 
-  <!-- Modular JS Files (Added step by step in upcoming turns) -->
+  <!-- Modular JS Files -->
   <script src="js/map.js"></script>
   <script src="js/money-suite.js"></script>
   <script src="js/bucket-ai.js"></script>
