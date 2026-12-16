@@ -1,0 +1,54 @@
+[
+  {
+    "id": "matheran-monsoon-trail",
+    "title": "Matheran Monsoon Ridge Walk & Quiet Trails",
+    "location": "Matheran, Maharashtra",
+    "country": "India",
+    "lat": 18.9885,
+    "lng": 73.2715,
+    "status": "published",
+    "category": "Hills & Trails",
+    "blogUrl": "https://universalroam.com/matheran-monsoon-trail/",
+    "excerpt": "Mist-covered viewpoints, vehicle-free forest paths, and calm monsoon stops along the ridge.",
+    "estDailyBudgetInr": 2200
+  },
+  {
+    "id": "mumbai-marine-drive-dusk",
+    "title": "South Mumbai Coastline, Promenade & Slow Evenings",
+    "location": "Mumbai, Maharashtra",
+    "country": "India",
+    "lat": 18.9438,
+    "lng": 72.8231,
+    "status": "published",
+    "category": "Coastal & City",
+    "blogUrl": "https://universalroam.com/south-mumbai-coastline-guide/",
+    "excerpt": "Sea-facing walks, heritage corners, and practical transit notes across central and southern Mumbai.",
+    "estDailyBudgetInr": 3200
+  },
+  {
+    "id": "patan-rani-ki-vav-heritage",
+    "title": "Patan Stepwells, Patola Craft & Heritage Walk",
+    "location": "Patan, Gujarat",
+    "country": "India",
+    "lat": 23.8493,
+    "lng": 72.1166,
+    "status": "published",
+    "category": "Heritage",
+    "blogUrl": "https://universalroam.com/patan-heritage-stepwell-guide/",
+    "excerpt": "Carved stone architecture, traditional weaving traditions, and unhurried morning routes in North Gujarat.",
+    "estDailyBudgetInr": 1600
+  },
+  {
+    "id": "spiti-high-altitude-circuit",
+    "title": "Spiti Valley High-Pass Route & Monasteries",
+    "location": "Kaza, Himachal Pradesh",
+    "country": "India",
+    "lat": 32.2276,
+    "lng": 78.0719,
+    "status": "bucket-list",
+    "category": "High Altitude",
+    "blogUrl": "https://universalroam.com/bucket-list-spiti-valley/",
+    "excerpt": "Planned high-altitude route notes, cold-desert stay planning, and buffer days for acclimatization.",
+    "estDailyBudgetInr": 2800
+  }
+]
