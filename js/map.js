@@ -1,5 +1,5 @@
 /* ==========================================================================
-   UNIVERSALROAM.COM — THEME-MATCHED INTERACTIVE ROUTE MAP (js/map.js)
+   UNIVERSALROAM.COM — EDITORIAL GEOGRAPHIC ROUTE MAP (js/map.js)
    ========================================================================== */
 
 (function () {
@@ -16,7 +16,7 @@
       lng: 72.1166,
       status: 'published',
       category: 'Heritage',
-      excerpt: 'Morning routes through stepwells, craft lanes, and quiet heritage corners.',
+      excerpt: 'Quiet morning routes through stepwells, craft lanes, and heritage architecture.',
       estDailyBudgetInr: 1600
     }
   ];
@@ -34,6 +34,7 @@
     noteBtn: document.getElementById('inspector-blog-link'),
     budgetBtn: document.getElementById('inspector-budget-btn'),
     filterButtons: document.querySelectorAll('[data-map-filter]'),
+    routeStrip: document.getElementById('route-timeline-strip'),
     storyBox: document.getElementById('story-reader-box'),
     storyTitle: document.getElementById('story-reader-title'),
     storyMeta: document.getElementById('story-reader-meta'),
@@ -42,16 +43,26 @@
   };
 
   function getThemeColors() {
-    const styles = getComputedStyle(document.documentElement);
+    const s = getComputedStyle(document.documentElement);
     return {
-      bg: styles.getPropertyValue('--map-bg').trim() || '#0B1A24',
-      grid: styles.getPropertyValue('--map-grid').trim() || 'rgba(155,168,171,0.12)',
-      land: styles.getPropertyValue('--map-land').trim() || '#1A2B38',
-      stroke: styles.getPropertyValue('--map-stroke').trim() || '#4A5C6A',
-      text: styles.getPropertyValue('--text-primary').trim() || '#CCD0CF',
-      muted: styles.getPropertyValue('--text-muted').trim() || '#9BA8AB',
-      accent: styles.getPropertyValue('--accent-primary').trim() || '#CCD0CF'
+      bg: s.getPropertyValue('--map-bg').trim() || '#0B1A24',
+      grid: s.getPropertyValue('--map-grid').trim() || 'rgba(155,168,171,0.12)',
+      land: s.getPropertyValue('--map-land').trim() || '#172A38',
+      stroke: s.getPropertyValue('--map-land-stroke').trim() || '#4A5C6A',
+      route: s.getPropertyValue('--map-route').trim() || '#9BA8AB',
+      text: s.getPropertyValue('--text-primary').trim() || '#CCD0CF',
+      muted: s.getPropertyValue('--text-muted').trim() || '#9BA8AB',
+      accent: s.getPropertyValue('--accent-primary').trim() || '#CCD0CF',
+      contrast: s.getPropertyValue('--accent-contrast').trim() || '#06141B'
     };
+  }
+
+  function projectCoords(lat, lng, w, h) {
+    const minLng = 67.5, maxLng = 92.5;
+    const minLat = 7.5, maxLat = 35.5;
+    const x = ((lng - minLng) / (maxLng - minLng)) * (w - 110) + 55;
+    const y = h - (((lat - minLat) / (maxLat - minLat)) * (h - 90) + 45);
+    return { x, y };
   }
 
   function updateInspector(place) {
@@ -65,15 +76,34 @@
     if (els.title) els.title.textContent = place.title;
     if (els.location) els.location.textContent = `${place.location}${place.country ? `, ${place.country}` : ''}`;
     if (els.excerpt) els.excerpt.textContent = place.excerpt;
+
+    if (els.routeStrip) {
+      els.routeStrip.querySelectorAll('.route-stop-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-place-id') === place.id);
+      });
+    }
   }
 
-  function projectCoords(lat, lng, width, height) {
-    // Focused projection over India & nearby routes so pins sit cleanly
-    const minLng = 67, maxLng = 92;
-    const minLat = 7, maxLat = 36;
-    const x = ((lng - minLng) / (maxLng - minLng)) * (width - 90) + 45;
-    const y = height - (((lat - minLat) / (maxLat - minLat)) * (height - 80) + 40);
-    return { x, y };
+  function renderRouteStrip(filtered) {
+    if (!els.routeStrip) return;
+    els.routeStrip.innerHTML = '';
+
+    filtered.forEach((place, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `route-stop-btn ${selectedPlace && selectedPlace.id === place.id ? 'is-active' : ''}`;
+      btn.setAttribute('data-place-id', place.id);
+      btn.innerHTML = `
+        <span class="eyebrow" style="margin-bottom: 4px;">STOP 0${idx + 1} • ${place.status === 'published' ? 'GUIDE' : 'BUCKET'}</span>
+        <div class="heading-md" style="font-size: 1rem;">${place.location}</div>
+        <div class="meta-text" style="margin-top: 2px;">${place.title}</div>
+      `;
+      btn.addEventListener('click', () => {
+        updateInspector(place);
+        drawMap();
+      });
+      els.routeStrip.appendChild(btn);
+    });
   }
 
   function drawMap() {
@@ -93,44 +123,58 @@
     ctx.fillStyle = c.bg;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle coordinate grid
+    // Latitude / Longitude graticule lines
     ctx.strokeStyle = c.grid;
     ctx.lineWidth = 1;
-    for (let x = 36; x < w; x += 48) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
-      ctx.stroke();
+    for (let x = 40; x < w; x += 56) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
     }
-    for (let y = 36; y < h; y += 48) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-      ctx.stroke();
+    for (let y = 40; y < h; y += 56) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
     }
 
-    // Minimalist stylized landmass card silhouette
+    // Geographic Peninsula & Northern Ridge Outline
+    const geoPoints = [
+      [27.5, 68.5], [24.2, 69.2], [22.8, 70.2], [20.9, 70.4],
+      [21.7, 72.6], [19.0, 72.8], [15.3, 73.8], [11.5, 75.5],
+      [8.2, 77.5], [10.3, 79.8], [15.8, 80.5], [19.8, 86.0],
+      [22.0, 88.2], [25.5, 89.5], [27.8, 88.5], [30.8, 79.2],
+      [34.2, 75.8], [32.2, 74.0]
+    ].map(([lat, lng]) => projectCoords(lat, lng, w, h));
+
     ctx.fillStyle = c.land;
     ctx.strokeStyle = c.stroke;
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.roundRect(24, 24, w - 48, h - 48, 16);
+    geoPoints.forEach((pt, i) => {
+      if (i === 0) ctx.moveTo(pt.x, pt.y);
+      else ctx.lineTo(pt.x, pt.y);
+    });
+    ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
+    // Subtle elevation contour lines inside landmass
+    ctx.strokeStyle = c.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(w * 0.43, h * 0.46, w * 0.14, h * 0.16, -0.2, 0, Math.PI * 2);
+    ctx.stroke();
+
     const filtered = placesData.filter((item) => activeFilter === 'all' || item.status === activeFilter);
+    renderRouteStrip(filtered);
     pinHitboxes = [];
 
     const points = filtered
       .filter((p) => typeof p.lat === 'number' && typeof p.lng === 'number')
       .map((p) => ({ place: p, ...projectCoords(p.lat, p.lng, w, h) }));
 
-    // Connecting route line between stops
+    // Route curve connecting stops
     if (points.length > 1) {
       ctx.save();
-      ctx.setLineDash([5, 5]);
-      ctx.strokeStyle = c.stroke;
-      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = c.route;
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
       points.forEach((pt, idx) => {
         if (idx === 0) ctx.moveTo(pt.x, pt.y);
@@ -140,37 +184,38 @@
       ctx.restore();
     }
 
-    points.forEach((pt) => {
+    points.forEach((pt, idx) => {
       const isSelected = selectedPlace && selectedPlace.id === pt.place.id;
-      const radius = isSelected ? 10 : 7.5;
+      const radius = isSelected ? 11 : 8.5;
 
       if (isSelected) {
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 17, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 18, 0, Math.PI * 2);
         ctx.fillStyle = c.grid;
         ctx.fill();
       }
 
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = pt.place.status === 'published' ? c.accent : c.land;
+      ctx.fillStyle = isSelected ? c.accent : c.land;
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = isSelected ? c.text : c.stroke;
+      ctx.strokeStyle = isSelected ? c.text : c.route;
       ctx.stroke();
 
-      const cityLabel = (pt.place.location || '').split(',')[0];
+      ctx.fillStyle = isSelected ? c.contrast : c.text;
+      ctx.font = '700 10px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(idx + 1), pt.x, pt.y + 3.5);
+
+      ctx.textAlign = 'left';
+      const label = (pt.place.location || '').split(',')[0];
       ctx.fillStyle = isSelected ? c.text : c.muted;
       ctx.font = isSelected ? '600 12px "Plus Jakarta Sans", sans-serif' : '500 11px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(cityLabel, pt.x + 13, pt.y + 4);
+      ctx.fillText(label, pt.x + 14, pt.y + 4);
 
-      pinHitboxes.push({ place: pt.place, x: pt.x, y: pt.y, r: 16 });
+      pinHitboxes.push({ place: pt.place, x: pt.x, y: pt.y, r: 17 });
     });
-
-    if (points.length > 0 && !selectedPlace) {
-      updateInspector(points[0].place);
-      drawMap();
-    }
   }
 
   async function loadPlaces() {
@@ -181,8 +226,8 @@
     } catch (_) {
       placesData = FALLBACK_PLACES;
     }
-    const firstMatch = placesData.find((p) => activeFilter === 'all' || p.status === activeFilter);
-    if (firstMatch) updateInspector(firstMatch);
+    const first = placesData.find((p) => activeFilter === 'all' || p.status === activeFilter);
+    if (first) updateInspector(first);
     drawMap();
   }
 
@@ -208,9 +253,9 @@
         activeFilter = btn.getAttribute('data-map-filter') || 'all';
         els.filterButtons.forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
-        const firstMatch = placesData.find((p) => activeFilter === 'all' || p.status === activeFilter);
-        selectedPlace = firstMatch || null;
-        if (firstMatch) updateInspector(firstMatch);
+        const first = placesData.find((p) => activeFilter === 'all' || p.status === activeFilter);
+        selectedPlace = first || null;
+        if (first) updateInspector(first);
         drawMap();
       });
     });
@@ -247,7 +292,6 @@
       });
     }
 
-    // Redraw map when theme changes or window resizes
     window.addEventListener('resize', drawMap);
     window.addEventListener('universalroam:themechange', drawMap);
   });

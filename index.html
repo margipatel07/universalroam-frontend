@@ -15,7 +15,13 @@
 <body>
   <header class="roam-header">
     <nav class="roam-container roam-nav" aria-label="Primary Navigation">
-      <a href="#top" class="roam-brand">UniversalRoam</a>
+      <a href="#top" class="roam-brand" aria-label="UniversalRoam Home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
+          <polygon points="12,5.5 15.2,12 12,18.5 8.8,12" fill="currentColor" />
+        </svg>
+        <span>UniversalRoam</span>
+      </a>
 
       <ul class="roam-nav__links">
         <li><a href="#featured-blogs">Stories</a></li>
@@ -44,8 +50,8 @@
           <span class="eyebrow">UNIVERSALROAM.COM • EDITORIAL ROUTES</span>
           <h1 class="heading-xl">Quiet trails, real routes, and every story mapped.</h1>
           <p class="lead-copy" style="margin-top: 16px;">
-            Switch between Dark, Light, and Slate themes anytime while exploring route cards,
-            interactive pins, trip budgets, group splits, and bucket lists.
+            Explore route cards, an interactive destination map, trip budget &amp; expense tools,
+            and bucket lists across Dark, Light, and Slate themes.
           </p>
           <div class="roam-hero__cta">
             <a href="#featured-blogs" class="btn btn-primary">Explore Stories</a>
@@ -53,91 +59,114 @@
           </div>
         </div>
 
-        <!-- Clean Visual Frame (Drop your own image into assets/images/hero.jpg anytime) -->
-        <div class="visual-frame">
-          <div class="visual-frame__art">
-            <img
-              src="assets/images/hero.jpg"
-              alt="UniversalRoam travel editorial preview"
-              style="width: 100%; height: 220px; object-fit: cover; border-radius: 10px;"
-              onerror="this.style.display='none'; document.getElementById('hero-fallback-badge').style.display='block';"
-            />
-            <div id="hero-fallback-badge" style="display: none; text-align: center;">
-              <span class="eyebrow">CURATED FIELD LAYOUT</span>
-              <p class="heading-md">Ridge • Coast • Heritage</p>
-              <p class="meta-text" style="margin-top: 6px;">
-                Place your own photo at <code>assets/images/hero.jpg</code> to display it here automatically.
-              </p>
-            </div>
+        <!-- Default Atmospheric Scene Visual -->
+        <div class="hero-showcase">
+          <div class="hero-showcase__art">
+            <svg viewBox="0 0 600 250" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <circle cx="465" cy="68" r="34" fill="currentColor" opacity="0.18" />
+              <path d="M0 175 L130 105 L240 160 L375 88 L600 165 L600 250 L0 250 Z" fill="currentColor" opacity="0.14" />
+              <path d="M0 205 Q180 145 360 192 T600 175 L600 250 L0 250 Z" fill="currentColor" opacity="0.22" />
+              <path d="M65 215 C190 175, 340 195, 515 125" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6" opacity="0.65" />
+            </svg>
           </div>
-          <div class="visual-frame__caption">
-            <span>Editorial Layout Preview</span>
-            <span>universalroam.com</span>
+          <div class="hero-showcase__meta">
+            <span>Monsoon Ridge &amp; Coastal Routes</span>
+            <span class="meta-text">universalroam.com</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Editorial Blog Cards Section (Presentation Style) -->
+    <!-- Editorial Blog Cards Section (Replaceable blog images in assets/images/) -->
     <section id="featured-blogs" class="roam-section">
       <div class="roam-container">
         <div class="section-head">
           <div>
             <span class="eyebrow">FEATURED ROUTE STORIES</span>
-            <h2 class="heading-lg">Structured like a clean travel lookbook.</h2>
+            <h2 class="heading-lg">Curated stories built for visual clarity.</h2>
           </div>
         </div>
 
         <div class="blog-grid">
+          <!-- Blog Card 1: Put assets/images/blog-1.jpg anytime to replace default visual -->
           <article class="editorial-card">
-            <div class="editorial-card__thumb">
-              <span class="eyebrow">01 • HILLS &amp; TRAILS</span>
-              <strong class="heading-md">Matheran Ridge</strong>
+            <div class="editorial-card__media">
+              <img
+                src="assets/images/blog-1.jpg"
+                alt="Matheran Ridge trail"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; width:100%; height:100%; padding:16px; flex-direction:column; justify-content:space-between;">
+                <span class="eyebrow">01 • HILLS &amp; TRAILS</span>
+                <strong class="heading-md">Matheran Monsoon Ridge</strong>
+              </div>
             </div>
             <div class="editorial-card__body">
+              <span class="eyebrow" style="margin-bottom:0;">01 • HILLS &amp; TRAILS</span>
+              <h3 class="heading-md">Matheran Monsoon Ridge</h3>
               <p class="editorial-card__excerpt">
-                Mist-covered viewpoints, slow forest paths, and calm monsoon stops without traffic noise.
+                Mist-covered forest walks, quiet viewpoints, and calm pacing away from traffic.
               </p>
-              <a href="#roam-map" class="btn btn-ghost btn-sm">View Pin on Map</a>
+              <a href="#roam-map" class="btn btn-ghost btn-sm">Locate on Map</a>
             </div>
           </article>
 
+          <!-- Blog Card 2: Put assets/images/blog-2.jpg anytime to replace default visual -->
           <article class="editorial-card">
-            <div class="editorial-card__thumb">
-              <span class="eyebrow">02 • COASTAL &amp; CITY</span>
-              <strong class="heading-md">South Mumbai Dusk</strong>
+            <div class="editorial-card__media">
+              <img
+                src="assets/images/blog-2.jpg"
+                alt="South Mumbai coastal promenade"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; width:100%; height:100%; padding:16px; flex-direction:column; justify-content:space-between;">
+                <span class="eyebrow">02 • COASTAL WALK</span>
+                <strong class="heading-md">South Mumbai Seafront</strong>
+              </div>
             </div>
             <div class="editorial-card__body">
+              <span class="eyebrow" style="margin-bottom:0;">02 • COASTAL WALK</span>
+              <h3 class="heading-md">South Mumbai Seafront</h3>
               <p class="editorial-card__excerpt">
-                Sea-facing walks, heritage streets, and practical transit timing for unhurried evenings.
+                Evening coastal air, classic architecture, and easy local transit stops.
               </p>
-              <a href="#roam-map" class="btn btn-ghost btn-sm">View Pin on Map</a>
+              <a href="#roam-map" class="btn btn-ghost btn-sm">Locate on Map</a>
             </div>
           </article>
 
+          <!-- Blog Card 3: Put assets/images/blog-3.jpg anytime to replace default visual -->
           <article class="editorial-card">
-            <div class="editorial-card__thumb">
-              <span class="eyebrow">03 • HERITAGE</span>
-              <strong class="heading-md">Patan Stepwells</strong>
+            <div class="editorial-card__media">
+              <img
+                src="assets/images/blog-3.jpg"
+                alt="Patan heritage stepwells"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; width:100%; height:100%; padding:16px; flex-direction:column; justify-content:space-between;">
+                <span class="eyebrow">03 • HERITAGE</span>
+                <strong class="heading-md">Patan Stepwells &amp; Lanes</strong>
+              </div>
             </div>
             <div class="editorial-card__body">
+              <span class="eyebrow" style="margin-bottom:0;">03 • HERITAGE</span>
+              <h3 class="heading-md">Patan Stepwells &amp; Lanes</h3>
               <p class="editorial-card__excerpt">
-                Carved stone architecture, traditional Patola craft notes, and quiet morning walks.
+                Carved sandstone geometry, local craft heritage, and unhurried morning routes.
               </p>
-              <a href="#roam-map" class="btn btn-ghost btn-sm">View Pin on Map</a>
+              <a href="#roam-map" class="btn btn-ghost btn-sm">Locate on Map</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Map Section -->
+    <!-- Interactive Map + Route Timeline -->
     <section id="roam-map" class="roam-section">
       <div class="roam-container">
         <div class="section-head">
           <div>
             <span class="eyebrow">INTERACTIVE ROAM MAP</span>
-            <h2 class="heading-lg">Click a destination pin to inspect its route.</h2>
+            <h2 class="heading-lg">Every stop connected along your route.</h2>
           </div>
           <div class="map-toolbar" role="group" aria-label="Filter map pins">
             <button type="button" class="chip-btn is-active" data-map-filter="all">All Pins</button>
@@ -157,7 +186,7 @@
               <h3 class="heading-md" id="inspector-title">Select a pin on the map</h3>
               <p class="meta-text" id="inspector-location" style="margin-top: 4px;"></p>
               <p class="editorial-card__excerpt" id="inspector-excerpt" style="margin-top: 12px;">
-                Click any marker to preview the route note or load its daily budget into the calculator.
+                Click any pin or stop below to preview route details or apply its daily cost.
               </p>
             </div>
 
@@ -167,6 +196,9 @@
             </div>
           </aside>
         </div>
+
+        <!-- Connected Route Stops Strip -->
+        <div class="route-strip" id="route-timeline-strip" aria-label="Route stops"></div>
 
         <div class="suite-panel" id="story-reader-box" style="margin-top: 20px;" hidden>
           <div class="section-head" style="margin-bottom: 10px;">
@@ -182,7 +214,7 @@
       </div>
     </section>
 
-    <!-- Budget, Expense Tracker & Room Split -->
+    <!-- Money Suite: Budget Calculator, Expense Tracker & Room Split -->
     <section id="money-suite" class="roam-section">
       <div class="roam-container">
         <div class="section-head">
@@ -302,16 +334,16 @@
             <span class="eyebrow">AFFILIATES &amp; PARTNERS</span>
             <h2 class="heading-md">Stays, Gear &amp; Travel Collaborations</h2>
             <p class="editorial-card__excerpt">
-              Partners means affiliate links, stay tie-ups, and gear collaborations that match quiet, practical travel guides.
+              Affiliate collaborations, curated stays, and gear partnerships tailored to slow, route-focused travel.
             </p>
             <a href="#roam-map" class="btn btn-ghost btn-sm">Explore Map</a>
           </div>
 
           <div class="roam-card">
-            <span class="eyebrow">GROWTH &amp; STRUCTURE</span>
-            <h2 class="heading-md">Built Around Your Routes</h2>
+            <span class="eyebrow">EDITORIAL STRUCTURE</span>
+            <h2 class="heading-md">Designed to Grow With Your Routes</h2>
             <p class="editorial-card__excerpt">
-              Sections stay clean and intentional, expanding naturally as you add more destinations and stories.
+              Sections stay clean across Dark, Light, and Slate modes as you add new destinations and guides.
             </p>
             <a href="#bucket-list" class="btn btn-primary btn-sm">Open Bucket List</a>
           </div>
@@ -340,7 +372,7 @@
     </form>
   </aside>
 
-  <!-- Clean Single-Brand Footer -->
+  <!-- Clean Footer -->
   <footer class="roam-footer">
     <div class="roam-container roam-footer__inner">
       <a href="#top" class="roam-brand">UniversalRoam</a>
