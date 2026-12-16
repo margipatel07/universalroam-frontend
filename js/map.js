@@ -1,43 +1,37 @@
 /* ==========================================================================
-   UNIVERSALROAM.COM — INTERACTIVE BLOG & DESTINATION MAP (js/map.js)
+   UNIVERSALROAM.COM — THEME-MATCHED INTERACTIVE ROUTE MAP (js/map.js)
    ========================================================================== */
 
 (function () {
-  const MAP_CONTAINER_ID = 'roam-blog-map';
+  const CANVAS_ID = 'roam-canvas-map';
   const DATA_URL = 'data/dataplaces.json';
-  const OSM_TILES_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
   const FALLBACK_PLACES = [
     {
-      id: 'patan-rani-ki-vav-heritage',
-      title: 'Patan Stepwells, Patola Craft & Heritage Walk',
+      id: 'patan-heritage',
+      title: 'Patan Stepwells & Heritage Walk',
       location: 'Patan, Gujarat',
       country: 'India',
       lat: 23.8493,
       lng: 72.1166,
       status: 'published',
       category: 'Heritage',
-      blogUrl: 'https://universalroam.com/patan-heritage-stepwell-guide/',
-      excerpt:
-        'Carved stone architecture, traditional weaving traditions, and unhurried morning routes in North Gujarat.',
-      storyNote:
-        'Start early in the morning before crowds build up. Keep extra time for slow walks through old lanes and local craft workshops.',
+      excerpt: 'Morning routes through stepwells, craft lanes, and quiet heritage corners.',
       estDailyBudgetInr: 1600
     }
   ];
 
-  let mapInstance = null;
-  let markerLayer = null;
   let placesData = [];
   let activeFilter = 'all';
   let selectedPlace = null;
+  let pinHitboxes = [];
 
   const els = {
     category: document.getElementById('inspector-category'),
     title: document.getElementById('inspector-title'),
     location: document.getElementById('inspector-location'),
     excerpt: document.getElementById('inspector-excerpt'),
-    blogLink: document.getElementById('inspector-blog-link'),
+    noteBtn: document.getElementById('inspector-blog-link'),
     budgetBtn: document.getElementById('inspector-budget-btn'),
     filterButtons: document.querySelectorAll('[data-map-filter]'),
     storyBox: document.getElementById('story-reader-box'),
@@ -47,24 +41,17 @@
     storyClose: document.getElementById('close-story-reader')
   };
 
-  function openStoryReader(place) {
-    if (!place || !els.storyBox) return;
-
-    if (els.storyTitle) els.storyTitle.textContent = place.title;
-    if (els.storyMeta) {
-      els.storyMeta.textContent = `${place.location} • ${place.category || 'Travel Note'} • Est. ₹${
-        place.estDailyBudgetInr || 2000
-      }/day`;
-    }
-    if (els.storyBody) {
-      const extraNote =
-        place.storyNote ||
-        'Field note draft ready for universalroam.com. Once the live post URL is published, you can link it directly here without 404 errors.';
-      els.storyBody.textContent = `${place.excerpt} ${extraNote}`;
-    }
-
-    els.storyBox.hidden = false;
-    els.storyBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  function getThemeColors() {
+    const styles = getComputedStyle(document.documentElement);
+    return {
+      bg: styles.getPropertyValue('--map-bg').trim() || '#0B1A24',
+      grid: styles.getPropertyValue('--map-grid').trim() || 'rgba(155,168,171,0.12)',
+      land: styles.getPropertyValue('--map-land').trim() || '#1A2B38',
+      stroke: styles.getPropertyValue('--map-stroke').trim() || '#4A5C6A',
+      text: styles.getPropertyValue('--text-primary').trim() || '#CCD0CF',
+      muted: styles.getPropertyValue('--text-muted').trim() || '#9BA8AB',
+      accent: styles.getPropertyValue('--accent-primary').trim() || '#CCD0CF'
+    };
   }
 
   function updateInspector(place) {
@@ -76,127 +63,176 @@
       els.category.textContent = `${badge} • ${place.category || 'ROUTE'}`;
     }
     if (els.title) els.title.textContent = place.title;
-    if (els.location) {
-      els.location.textContent = `${place.location}${place.country ? `, ${place.country}` : ''}`;
-    }
+    if (els.location) els.location.textContent = `${place.location}${place.country ? `, ${place.country}` : ''}`;
     if (els.excerpt) els.excerpt.textContent = place.excerpt;
+  }
 
-    if (els.blogLink) {
-      els.blogLink.setAttribute('href', '#story-reader-box');
-      els.blogLink.removeAttribute('target');
-      els.blogLink.removeAttribute('rel');
-      els.blogLink.textContent = 'Read Route Note';
+  function projectCoords(lat, lng, width, height) {
+    // Focused projection over India & nearby routes so pins sit cleanly
+    const minLng = 67, maxLng = 92;
+    const minLat = 7, maxLat = 36;
+    const x = ((lng - minLng) / (maxLng - minLng)) * (width - 90) + 45;
+    const y = height - (((lat - minLat) / (maxLat - minLat)) * (height - 80) + 40);
+    return { x, y };
+  }
+
+  function drawMap() {
+    const canvas = document.getElementById(CANVAS_ID);
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const w = Math.max(300, rect.width || 680);
+    const h = Math.max(280, rect.height || 360);
+
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const c = getThemeColors();
+    ctx.fillStyle = c.bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle coordinate grid
+    ctx.strokeStyle = c.grid;
+    ctx.lineWidth = 1;
+    for (let x = 36; x < w; x += 48) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (let y = 36; y < h; y += 48) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+
+    // Minimalist stylized landmass card silhouette
+    ctx.fillStyle = c.land;
+    ctx.strokeStyle = c.stroke;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(24, 24, w - 48, h - 48, 16);
+    ctx.fill();
+    ctx.stroke();
+
+    const filtered = placesData.filter((item) => activeFilter === 'all' || item.status === activeFilter);
+    pinHitboxes = [];
+
+    const points = filtered
+      .filter((p) => typeof p.lat === 'number' && typeof p.lng === 'number')
+      .map((p) => ({ place: p, ...projectCoords(p.lat, p.lng, w, h) }));
+
+    // Connecting route line between stops
+    if (points.length > 1) {
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = c.stroke;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      points.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    points.forEach((pt) => {
+      const isSelected = selectedPlace && selectedPlace.id === pt.place.id;
+      const radius = isSelected ? 10 : 7.5;
+
+      if (isSelected) {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 17, 0, Math.PI * 2);
+        ctx.fillStyle = c.grid;
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = pt.place.status === 'published' ? c.accent : c.land;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = isSelected ? c.text : c.stroke;
+      ctx.stroke();
+
+      const cityLabel = (pt.place.location || '').split(',')[0];
+      ctx.fillStyle = isSelected ? c.text : c.muted;
+      ctx.font = isSelected ? '600 12px "Plus Jakarta Sans", sans-serif' : '500 11px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(cityLabel, pt.x + 13, pt.y + 4);
+
+      pinHitboxes.push({ place: pt.place, x: pt.x, y: pt.y, r: 16 });
+    });
+
+    if (points.length > 0 && !selectedPlace) {
+      updateInspector(points[0].place);
+      drawMap();
     }
   }
 
-  function renderMarkers() {
-    if (!mapInstance || !markerLayer) return;
-    markerLayer.clearLayers();
-
-    const filtered = placesData.filter((item) => {
-      if (activeFilter === 'all') return true;
-      return item.status === activeFilter;
-    });
-
-    const bounds = [];
-
-    filtered.forEach((place) => {
-      if (typeof place.lat !== 'number' || typeof place.lng !== 'number') return;
-
-      const isPublished = place.status === 'published';
-      const marker = L.circleMarker([place.lat, place.lng], {
-        radius: isPublished ? 8 : 7,
-        color: '#CCD0CF',
-        weight: 2,
-        fillColor: isPublished ? '#4A5C6A' : '#11212D',
-        fillOpacity: 0.95
-      });
-
-      marker.bindTooltip(`${place.location} — ${place.title}`, {
-        direction: 'top',
-        offset: [0, -6]
-      });
-
-      marker.on('click', () => {
-        updateInspector(place);
-        mapInstance.panTo([place.lat, place.lng], { animate: true });
-      });
-
-      marker.addTo(markerLayer);
-      bounds.push([place.lat, place.lng]);
-    });
-
-    if (filtered.length > 0) {
-      updateInspector(filtered[0]);
-    }
-
-    if (bounds.length > 1) {
-      mapInstance.fitBounds(bounds, { padding: [36, 36], maxZoom: 6 });
-    } else if (bounds.length === 1) {
-      mapInstance.setView(bounds[0], 6);
-    }
-  }
-
-  function initLeafletMap() {
-    const container = document.getElementById(MAP_CONTAINER_ID);
-    if (!container || typeof L === 'undefined' || mapInstance) return;
-
-    mapInstance = L.map(MAP_CONTAINER_ID, {
-      center: [22.5, 75.5],
-      zoom: 5,
-      scrollWheelZoom: false
-    });
-
-    L.tileLayer(OSM_TILES_URL, {
-      maxZoom: 18,
-      attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(mapInstance);
-
-    const tilePane = mapInstance.getPane('tilePane');
-    if (tilePane) {
-      tilePane.style.filter = 'invert(92%) hue-rotate(180deg) brightness(86%) contrast(94%)';
-    }
-
-    markerLayer = L.layerGroup().addTo(mapInstance);
-    renderMarkers();
-  }
-
-  async function loadPlacesAndInit() {
+  async function loadPlaces() {
     try {
       const res = await fetch(DATA_URL, { cache: 'no-store' });
-      if (!res.ok) throw new Error('Failed to load dataplaces.json');
       const json = await res.json();
       placesData = Array.isArray(json) && json.length ? json : FALLBACK_PLACES;
     } catch (_) {
       placesData = FALLBACK_PLACES;
     }
-
-    initLeafletMap();
+    const firstMatch = placesData.find((p) => activeFilter === 'all' || p.status === activeFilter);
+    if (firstMatch) updateInspector(firstMatch);
+    drawMap();
   }
 
-  function bindControls() {
+  document.addEventListener('DOMContentLoaded', () => {
+    loadPlaces();
+
+    const canvas = document.getElementById(CANVAS_ID);
+    if (canvas) {
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const hit = pinHitboxes.find((b) => Math.hypot(b.x - x, b.y - y) <= b.r);
+        if (hit) {
+          updateInspector(hit.place);
+          drawMap();
+        }
+      });
+    }
+
     els.filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         activeFilter = btn.getAttribute('data-map-filter') || 'all';
         els.filterButtons.forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
-        renderMarkers();
+        const firstMatch = placesData.find((p) => activeFilter === 'all' || p.status === activeFilter);
+        selectedPlace = firstMatch || null;
+        if (firstMatch) updateInspector(firstMatch);
+        drawMap();
       });
     });
 
-    if (els.blogLink) {
-      els.blogLink.addEventListener('click', (e) => {
+    if (els.noteBtn && els.storyBox) {
+      els.noteBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        if (selectedPlace) {
-          openStoryReader(selectedPlace);
+        if (!selectedPlace) return;
+        if (els.storyTitle) els.storyTitle.textContent = selectedPlace.title;
+        if (els.storyMeta) {
+          els.storyMeta.textContent = `${selectedPlace.location} • ${selectedPlace.category || 'Route'} • Est. ₹${selectedPlace.estDailyBudgetInr || 2000}/day`;
         }
+        if (els.storyBody) {
+          els.storyBody.textContent = `${selectedPlace.excerpt} Ready to expand into a full editorial post on universalroam.com whenever you publish the route guide.`;
+        }
+        els.storyBox.hidden = false;
+        els.storyBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     }
 
     if (els.storyClose && els.storyBox) {
-      els.storyClose.addEventListener('click', () => {
-        els.storyBox.hidden = true;
-      });
+      els.storyClose.addEventListener('click', () => { els.storyBox.hidden = true; });
     }
 
     if (els.budgetBtn) {
@@ -207,31 +243,12 @@
           dailyInput.value = selectedPlace.estDailyBudgetInr;
           dailyInput.dispatchEvent(new Event('input', { bubbles: true }));
         }
-        const suiteEl = document.getElementById('money-suite');
-        if (suiteEl) suiteEl.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('money-suite')?.scrollIntoView({ behavior: 'smooth' });
       });
     }
-  }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    bindControls();
-    const mapSection = document.getElementById('roam-map');
-
-    if ('IntersectionObserver' in window && mapSection) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              loadPlacesAndInit();
-              observer.disconnect();
-            }
-          });
-        },
-        { rootMargin: '160px' }
-      );
-      observer.observe(mapSection);
-    } else {
-      loadPlacesAndInit();
-    }
+    // Redraw map when theme changes or window resizes
+    window.addEventListener('resize', drawMap);
+    window.addEventListener('universalroam:themechange', drawMap);
   });
 })();
