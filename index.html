@@ -3,20 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UniversalRoam — Editorial Travel Routes, Map & Trip Planner</title>
+  <title>UniversalRoam — Editorial Travel Routes, Map &amp; Trip Planner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/csstheme.css" />
 </head>
 <body>
-  <header class="roam-header">
+  <header id="roam-header" class="roam-header">
     <div class="roam-container roam-nav">
       <a href="#top" class="roam-brand">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5" stroke="#CCD0CF" stroke-width="1.8" />
-          <path d="M12 6.5L15.5 15.5L12 13.4L8.5 15.5L12 6.5Z" fill="#9BA8AB" />
-        </svg>
+        <span class="roam-brand__dot" aria-hidden="true"></span>
         <span>UniversalRoam</span>
       </a>
 
@@ -30,60 +27,38 @@
 
       <div class="roam-nav__actions">
         <button type="button" id="open-ai-drawer" class="btn btn-primary btn-sm">AI Assistant</button>
-        <a href="#roam-map" class="btn btn-ghost btn-sm">Explore Pins</a>
+        <a href="#roam-map" class="btn btn-ghost--hero btn-sm">Explore Pins</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section with Built-in Slate Mountain & Trail Artwork -->
+    <!-- Hero Section (Only Dark Section #1: #16191D + Full-Bleed Travel Photo) -->
     <section class="roam-hero">
-      <div class="roam-container">
-        <div class="roam-hero__grid">
-          <div>
-            <span class="eyebrow">UNIVERSALROAM.COM • EDITORIAL ROUTES</span>
-            <h1 class="heading-xl">Quiet trails, real routes, and every story mapped.</h1>
-            <p class="lead-copy" style="margin-top:14px;">
-              Explore route stories, an interactive destination map, trip budget &amp; expense tools, and bucket lists in one cohesive dark slate layout.
-            </p>
-            <div class="roam-hero__cta">
-              <a href="#stories" class="btn btn-primary">Explore Stories</a>
-              <a href="#roam-map" class="btn btn-ghost">Interactive Map</a>
-            </div>
-          </div>
+      <img
+        id="hero-bg-img"
+        class="roam-hero__img"
+        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80"
+        alt="Dramatic mountain valley and lake landscape"
+        loading="eager"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80';"
+      />
+      <div class="roam-hero__overlay" aria-hidden="true"></div>
 
-          <div class="hero-art-card">
-            <div class="hero-art-card__canvas">
-              <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <defs>
-                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#06141B" />
-                    <stop offset="55%" stop-color="#253745" />
-                    <stop offset="100%" stop-color="#11212D" />
-                  </linearGradient>
-                </defs>
-                <rect width="600" height="320" fill="url(#skyGrad)" />
-                <circle cx="465" cy="84" r="34" fill="#4A5C6A" opacity="0.35" />
-                <polygon points="0,235 125,130 250,210 390,112 600,225 600,320 0,320" fill="#172A38" />
-                <polygon points="0,268 170,175 315,248 475,155 600,240 600,320 0,320" fill="#253745" />
-                <polygon points="0,296 210,225 385,282 600,215 600,320 0,320" fill="#06141B" />
-                <path d="M95 225 Q 220 145, 345 205 T 535 178" fill="none" stroke="#CCD0CF" stroke-width="2" stroke-dasharray="6 6" opacity="0.85" />
-                <circle cx="95" cy="225" r="5" fill="#CCD0CF" />
-                <circle cx="345" cy="205" r="5" fill="#9BA8AB" />
-                <circle cx="535" cy="178" r="5" fill="#CCD0CF" />
-              </svg>
-            </div>
-            <div class="hero-art-card__footer">
-              <div>
-                <div class="heading-md" style="font-size:1rem;">Ridge, Coast &amp; Heritage Routes</div>
-                <div class="meta-text">Curated stops • Daily cost estimates • Route notes</div>
-              </div>
-              <span class="meta-text">universalroam.com</span>
-            </div>
+      <div class="roam-container roam-hero__content">
+        <div class="roam-hero__copy">
+          <span class="eyebrow">UNIVERSALROAM.COM • EDITORIAL ROUTES</span>
+          <h1 class="heading-xl">Quiet trails, real routes, and every story mapped.</h1>
+          <p class="roam-hero__lead">
+            Explore route stories, an interactive destination map, trip budget &amp; expense tools, and bucket lists in one clean editorial travel hub.
+          </p>
+          <div class="roam-hero__cta">
+            <a href="#stories" class="btn btn-primary">Explore Stories</a>
+            <a href="#roam-map" class="btn btn-ghost--hero">Interactive Map</a>
           </div>
         </div>
 
-        <!-- Quick Route Filter Bar -->
+        <!-- Clean #FFFFFF Search & Filter Bar -->
         <form id="quick-route-search" class="search-strip">
           <div class="field-group">
             <label for="search-destination">Destination or Trail</label>
@@ -98,90 +73,102 @@
             </select>
           </div>
           <div class="field-group">
-            <label for="search-days">Trip Duration</label>
+            <label for="search-days">Trip Duration (Days)</label>
             <input id="search-days" type="number" min="1" max="30" value="4" class="roam-input mono-num" />
           </div>
-          <div style="align-self:end;">
-            <button type="submit" class="btn btn-primary" style="width:100%;">Jump to Stop</button>
-          </div>
+          <button type="submit" class="btn btn-primary" style="height:42px;">Jump to Stop</button>
         </form>
       </div>
     </section>
 
-    <!-- Stories Section with Built-in SVG Scenes -->
-    <section id="stories" class="roam-section roam-section--band">
+    <!-- Stories Section (#F7F8FA Light Editorial + Full-Bleed Photo Cards) -->
+    <section id="stories" class="roam-section">
       <div class="roam-container">
         <div class="section-head">
           <div>
             <span class="eyebrow">FEATURED ROUTE STORIES</span>
-            <h2 class="heading-lg">Visual route cards ready from day one.</h2>
+            <h2 class="heading-lg">Curated destinations with real photography.</h2>
           </div>
-          <p class="meta-text">Built-in vector landscapes &amp; architecture scenes in matching slate tones.</p>
+          <p class="meta-text">Auto-synced with WordPress featured images, with built-in photography fallbacks.</p>
         </div>
 
-        <div class="blog-grid">
+        <div id="stories-grid" class="blog-grid">
           <article class="editorial-card">
-            <div class="editorial-card__media">
-              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="400" height="220" fill="#11212D" />
-                <polygon points="0,175 110,85 215,155 320,72 400,140 400,220 0,220" fill="#253745" />
-                <polygon points="0,198 155,125 285,182 400,130 400,220 0,220" fill="#06141B" />
-                <circle cx="315" cy="58" r="22" fill="#4A5C6A" opacity="0.45" />
-              </svg>
-            </div>
+            <img
+              class="editorial-card__img"
+              src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80"
+              alt="Misty mountain ridge trail"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80';"
+            />
+            <div class="editorial-card__scrim" aria-hidden="true"></div>
             <div class="editorial-card__body">
               <span class="eyebrow">01 • HILLS &amp; TRAILS</span>
               <h3 class="heading-md">Matheran Monsoon Ridge</h3>
               <p class="editorial-card__excerpt">Mist-covered forest walks, quiet viewpoints, and calm pacing away from traffic.</p>
-              <a href="#roam-map" class="btn btn-ghost btn-sm">Locate on Map</a>
+              <div style="margin-top:6px;">
+                <a href="#roam-map" class="btn btn-ghost--hero btn-sm">Locate on Map</a>
+              </div>
             </div>
           </article>
 
           <article class="editorial-card">
-            <div class="editorial-card__media">
-              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="400" height="220" fill="#06141B" />
-                <rect x="0" y="128" width="400" height="92" fill="#172A38" />
-                <path d="M0 128 Q 100 118, 200 128 T 400 128" fill="none" stroke="#9BA8AB" stroke-width="1.5" opacity="0.6" />
-                <polygon points="0,132 95,62 185,132" fill="#253745" />
-                <circle cx="290" cy="66" r="24" fill="#4A5C6A" opacity="0.4" />
-              </svg>
-            </div>
+            <img
+              class="editorial-card__img"
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"
+              alt="Calm coastal horizon at sunset"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80';"
+            />
+            <div class="editorial-card__scrim" aria-hidden="true"></div>
             <div class="editorial-card__body">
               <span class="eyebrow">02 • COASTAL WALK</span>
               <h3 class="heading-md">South Mumbai Seafront</h3>
               <p class="editorial-card__excerpt">Evening coastal air, classic architecture, and practical local transit timing.</p>
-              <a href="#roam-map" class="btn btn-ghost btn-sm">Locate on Map</a>
+              <div style="margin-top:6px;">
+                <a href="#roam-map" class="btn btn-ghost--hero btn-sm">Locate on Map</a>
+              </div>
             </div>
           </article>
 
           <article class="editorial-card">
-            <div class="editorial-card__media">
-              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="400" height="220" fill="#11212D" />
-                <path d="M60 220 V95 A 65 65 0 0 1 190 95 V220" fill="none" stroke="#4A5C6A" stroke-width="2" />
-                <path d="M210 220 V110 A 55 55 0 0 1 320 110 V220" fill="none" stroke="#9BA8AB" stroke-width="1.6" opacity="0.7" />
-                <line x1="40" y1="165" x2="360" y2="165" stroke="#253745" stroke-width="2" />
-              </svg>
-            </div>
+            <img
+              class="editorial-card__img"
+              src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1000&q=80"
+              alt="Historic stone heritage architecture in India"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1000&q=80';"
+            />
+            <div class="editorial-card__scrim" aria-hidden="true"></div>
             <div class="editorial-card__body">
               <span class="eyebrow">03 • HERITAGE</span>
               <h3 class="heading-md">Patan Stepwells &amp; Lanes</h3>
               <p class="editorial-card__excerpt">Carved stone geometry, local craft heritage, and unhurried morning routes.</p>
-              <a href="#roam-map" class="btn btn-ghost btn-sm">Locate on Map</a>
+              <div style="margin-top:6px;">
+                <a href="#roam-map" class="btn btn-ghost--hero btn-sm">Locate on Map</a>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Map Section -->
-    <section id="roam-map" class="roam-section">
-      <div class="roam-container">
+    <!-- Interactive Route Map Section (Only Dark Section #2: #16191D + Mountain Photo at 0.25 Opacity) -->
+    <section id="roam-map" class="roam-section roam-section--charcoal">
+      <img
+        id="map-bg-img"
+        class="map-section-bg"
+        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80';"
+      />
+      <div class="roam-container map-section-inner">
         <div class="section-head">
           <div>
             <span class="eyebrow">INTERACTIVE ROAM MAP</span>
-            <h2 class="heading-lg">Every stop connected along your route.</h2>
+            <h2 class="heading-lg" style="color:#FFFFFF;">Every stop connected along your route.</h2>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="chip-btn is-active" data-map-filter="all">All Pins</button>
@@ -198,37 +185,37 @@
           <aside class="map-inspector">
             <div>
               <span id="inspector-category" class="eyebrow">STOP 1 • PUBLISHED STORY • HERITAGE</span>
-              <h3 id="inspector-title" class="heading-lg" style="font-size:1.45rem;">Patan Stepwells</h3>
-              <p id="inspector-location" class="meta-text" style="margin-top:4px;">Patan, Gujarat • Est. ₹1,600/day</p>
-              <p id="inspector-excerpt" class="lead-copy" style="margin-top:12px;font-size:0.94rem;">
+              <h3 id="inspector-title" class="heading-lg" style="font-size:1.5rem;color:#FFFFFF;">Patan Stepwells</h3>
+              <p id="inspector-location" style="margin-top:4px;color:rgba(255,255,255,0.72);font-size:0.9rem;">Patan, Gujarat • Est. ₹1,600/day</p>
+              <p id="inspector-excerpt" style="margin-top:12px;color:rgba(255,255,255,0.86);font-size:0.95rem;">
                 Morning trail through carved stone stepwells, old lanes, and craft pockets.
               </p>
             </div>
 
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button type="button" id="inspector-blog-link" class="btn btn-ghost btn-sm">Read Route Note</button>
+              <button type="button" id="inspector-blog-link" class="btn btn-ghost--dark btn-sm">Read Route Note</button>
               <button type="button" id="inspector-budget-btn" class="btn btn-primary btn-sm">Use Daily Budget</button>
             </div>
           </aside>
         </div>
 
-        <div id="story-reader-box" class="roam-card" style="margin-top:18px;" hidden>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div id="story-reader-box" class="story-reader" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;">
             <div>
               <span id="story-reader-meta" class="eyebrow">ROUTE NOTE</span>
-              <h3 id="story-reader-title" class="heading-md"></h3>
+              <h3 id="story-reader-title" class="heading-md" style="color:#FFFFFF;"></h3>
             </div>
-            <button type="button" id="close-story-reader" class="btn btn-ghost btn-sm">Close</button>
+            <button type="button" id="close-story-reader" class="btn btn-ghost--dark btn-sm">Close</button>
           </div>
-          <p id="story-reader-body" class="lead-copy"></p>
+          <p id="story-reader-body" style="color:rgba(255,255,255,0.84);"></p>
         </div>
 
         <div id="route-timeline-strip" class="route-strip"></div>
       </div>
     </section>
 
-    <!-- Money & Split Suite -->
-    <section id="money-suite" class="roam-section roam-section--band">
+    <!-- Money & Split Suite (#F7F8FA Light Editorial + #FFFFFF Card) -->
+    <section id="money-suite" class="roam-section">
       <div class="roam-container">
         <div class="section-head">
           <div>
@@ -286,7 +273,7 @@
                 <input id="exp-amount" type="number" min="1" placeholder="650" class="roam-input mono-num" />
               </div>
               <div style="align-self:end;">
-                <button type="button" id="add-exp-btn" class="btn btn-primary" style="width:100%;">Add Expense</button>
+                <button type="button" id="add-exp-btn" class="btn btn-primary" style="width:100%;height:42px;">Add Expense</button>
               </div>
             </div>
             <div class="stat-strip">
@@ -320,8 +307,8 @@
       </div>
     </section>
 
-    <!-- Bucket List & Partners -->
-    <section id="bucket-list" class="roam-section">
+    <!-- Bucket List & Partners (#F7F8FA Light Editorial) -->
+    <section id="bucket-list" class="roam-section" style="padding-top:0;">
       <div class="roam-container">
         <div class="section-head">
           <div>
@@ -348,7 +335,7 @@
           <div class="roam-card">
             <span class="eyebrow">EDITORIAL STRUCTURE</span>
             <h3 class="heading-md">Designed to Grow With Your Routes</h3>
-            <p class="meta-text">Sections stay clean and structured as you add new destinations and guides over time.</p>
+            <p class="meta-text">Sections stay clean and structured as you add new destinations and guides from WordPress over time.</p>
             <div><a href="#bucket-list" class="btn btn-ghost btn-sm">Open Bucket List</a></div>
           </div>
         </div>
@@ -358,7 +345,10 @@
 
   <footer class="roam-footer">
     <div class="roam-container roam-footer__inner">
-      <span class="heading-md" style="font-size:1rem;">UniversalRoam</span>
+      <span class="roam-brand" style="color:#14181F;">
+        <span class="roam-brand__dot" aria-hidden="true"></span>
+        <span>UniversalRoam</span>
+      </span>
       <ul class="roam-footer__links">
         <li><a href="#stories">Stories</a></li>
         <li><a href="#roam-map">Roam Map</a></li>
@@ -388,9 +378,90 @@
     </form>
   </aside>
 
-  <script src="js/map.js"></script>
   <script>
+    /* ==========================================================================
+       DEFAULT TRAVEL PHOTOGRAPHY FALLBACKS + WORDPRESS FEATURED IMAGE SYNC
+       ========================================================================== */
+    const DEFAULT_IMAGES = {
+      hero: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80',
+      mapBg: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80',
+      card1: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80',
+      card2: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
+      card3: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1000&q=80',
+      genericFallback: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80'
+    };
+
+    function getPostFeaturedImage(post, fallbackKey) {
+      return (
+        post?._embedded?.['wp:featuredmedia']?.[0]?.source_url ||
+        post?.featured_image_url ||
+        DEFAULT_IMAGES[fallbackKey] ||
+        DEFAULT_IMAGES.genericFallback
+      );
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html || '';
+      return (tmp.textContent || tmp.innerText || '').trim();
+    }
+
     (function () {
+      // Navbar scroll state (transparent over Hero -> solid #FFFFFF after 40px)
+      const header = document.getElementById('roam-header');
+      function handleHeaderScroll() {
+        if (!header) return;
+        header.classList.toggle('is-scrolled', window.scrollY > 40);
+      }
+      window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+      handleHeaderScroll();
+
+      // Auto-load latest WordPress posts when running on a WP domain with REST API
+      const storiesGrid = document.getElementById('stories-grid');
+      if (storiesGrid && window.location.protocol.startsWith('http') && !window.location.hostname.includes('localhost')) {
+        fetch('/wp-json/wp/v2/posts?_embed&per_page=3')
+          .then((res) => (res.ok ? res.json() : null))
+          .then((posts) => {
+            if (!Array.isArray(posts) || posts.length === 0) return;
+            const fallbackKeys = ['card1', 'card2', 'card3'];
+            storiesGrid.innerHTML = posts.map((post, i) => {
+              const title = stripHtml(post.title?.rendered || 'Route Story');
+              const excerpt = stripHtml(post.excerpt?.rendered || '').slice(0, 120) || 'Read the full route guide and pacing notes.';
+              const imgUrl = getPostFeaturedImage(post, fallbackKeys[i % fallbackKeys.length]);
+              const link = post.link || '#roam-map';
+              return `
+                <article class="editorial-card">
+                  <img
+                    class="editorial-card__img"
+                    src="${escapeHtml(imgUrl)}"
+                    alt="${escapeHtml(title)}"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='${DEFAULT_IMAGES.genericFallback}';"
+                  />
+                  <div class="editorial-card__scrim" aria-hidden="true"></div>
+                  <div class="editorial-card__body">
+                    <span class="eyebrow">0${i + 1} • PUBLISHED GUIDE</span>
+                    <h3 class="heading-md">${escapeHtml(title)}</h3>
+                    <p class="editorial-card__excerpt">${escapeHtml(excerpt)}</p>
+                    <div style="margin-top:6px;">
+                      <a href="${escapeHtml(link)}" class="btn btn-ghost--hero btn-sm">Read Guide</a>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('');
+          })
+          .catch(() => {
+            // Keep default photographic cards seamlessly on failure
+          });
+      }
+
       // Suite Tabs
       document.querySelectorAll('[data-suite-tab]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -440,7 +511,7 @@
         expTotalOut.textContent = `₹${expTotal.toLocaleString('en-IN')}`;
         const li = document.createElement('li');
         li.className = 'item-row';
-        li.innerHTML = `<span>${note}</span><strong class="mono-num">₹${amt.toLocaleString('en-IN')}</strong>`;
+        li.innerHTML = `<span>${escapeHtml(note)}</span><strong class="mono-num">₹${amt.toLocaleString('en-IN')}</strong>`;
         expList.prepend(li);
         expTitle.value = '';
         expAmount.value = '';
@@ -498,11 +569,12 @@
         const q = (document.getElementById('search-destination').value || '').toLowerCase();
         const days = Math.max(1, Number(document.getElementById('search-days').value) || 4);
         daysEl.value = days;
-        recalcBudget();
 
         if (q.includes('mumbai')) dailyEl.value = 2600;
         else if (q.includes('matheran')) dailyEl.value = 2200;
         else if (q.includes('patan')) dailyEl.value = 1600;
+        else if (q.includes('saputara')) dailyEl.value = 2000;
+        else if (q.includes('kutch')) dailyEl.value = 2400;
         recalcBudget();
 
         document.getElementById('roam-map').scrollIntoView({ behavior: 'smooth' });
@@ -535,5 +607,6 @@
       });
     })();
   </script>
+  <script src="js/map.js"></script>
 </body>
 </html>

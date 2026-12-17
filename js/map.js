@@ -1,7 +1,7 @@
 /* ==========================================================================
-   UNIVERSALROAM.COM — ROUTE PATH & RIDGE MAP (js/map.js)
-   Clean non-overlapping stop labels, curved dashed trail & ridge silhouette
-   Theme: #06141B | #11212D | #253745 | #4A5C6A | #9BA8AB | #CCD0CF
+   UNIVERSALROAM.COM — INTERACTIVE ROUTE MAP (js/map.js)
+   Transparent canvas over charcoal #16191D + subtle atmospheric photo (0.25)
+   Active accent: #D97736 (warm amber) | Clean non-overlapping stop labels
    ========================================================================== */
 
 (function () {
@@ -34,7 +34,7 @@
       categoryLabel: 'PUBLISHED STORY • COASTAL WALK',
       dailyCost: 2600,
       nx: 0.27,
-      ny: 0.22,
+      ny: 0.24,
       labelPos: 'top',
       align: 'left',
       excerpt: 'Coastal breeze, historic streets, and practical local transit pacing.',
@@ -49,7 +49,7 @@
       categoryLabel: 'PUBLISHED STORY • HILLS & TRAILS',
       dailyCost: 2200,
       nx: 0.45,
-      ny: 0.56,
+      ny: 0.58,
       labelPos: 'bottom',
       align: 'left',
       excerpt: 'Vehicle-free ridge walks, forest shade, and misty valley viewpoints.',
@@ -64,7 +64,7 @@
       categoryLabel: 'BUCKET LIST • HIGHLAND ROUTE',
       dailyCost: 2000,
       nx: 0.66,
-      ny: 0.24,
+      ny: 0.26,
       labelPos: 'top',
       align: 'left',
       excerpt: 'Queued plateau route with forest overlooks and relaxed weekend pacing.',
@@ -79,7 +79,7 @@
       categoryLabel: 'BUCKET LIST • OPEN HORIZON',
       dailyCost: 2400,
       nx: 0.89,
-      ny: 0.52,
+      ny: 0.54,
       labelPos: 'bottom',
       align: 'right',
       excerpt: 'Wide salt horizons, village craft stops, and open sunset views.',
@@ -139,7 +139,7 @@
       btn.className = `route-stop-btn${stop.id === selectedStopId ? ' is-active' : ''}`;
       btn.innerHTML = `
         <span class="eyebrow" style="margin-bottom:4px;">${stop.day} • ${stop.location}</span>
-        <div class="heading-md" style="font-size:1rem;">${stop.title}</div>
+        <div class="heading-md" style="font-size:1rem;color:#FFFFFF;">${stop.title}</div>
         <div class="meta-text" style="margin-top:4px;">₹${stop.dailyCost.toLocaleString('en-IN')} / day</div>
       `;
       btn.addEventListener('click', () => {
@@ -148,18 +148,6 @@
       });
       timelineStrip.appendChild(btn);
     });
-  }
-
-  function drawRidgeLayer(width, height, peaks, fillColor) {
-    ctx.fillStyle = fillColor;
-    ctx.beginPath();
-    ctx.moveTo(0, height);
-    peaks.forEach(([px, py]) => {
-      ctx.lineTo(width * px, height * py);
-    });
-    ctx.lineTo(width, height);
-    ctx.closePath();
-    ctx.fill();
   }
 
   function drawRouteMap() {
@@ -172,42 +160,18 @@
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-    bgGrad.addColorStop(0, '#06141B');
-    bgGrad.addColorStop(0.65, '#11212D');
-    bgGrad.addColorStop(1, '#182A38');
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, width, height);
+    // Clear transparently so the #16191D charcoal section and 0.25 opacity photo show through
+    ctx.clearRect(0, 0, width, height);
 
-    drawRidgeLayer(width, height, [
-      [0.0, 0.87],
-      [0.12, 0.74],
-      [0.24, 0.82],
-      [0.38, 0.69],
-      [0.52, 0.79],
-      [0.69, 0.66],
-      [0.84, 0.77],
-      [1.0, 0.71]
-    ], '#182A38');
-
-    drawRidgeLayer(width, height, [
-      [0.0, 0.92],
-      [0.16, 0.81],
-      [0.31, 0.89],
-      [0.48, 0.76],
-      [0.63, 0.86],
-      [0.79, 0.75],
-      [1.0, 0.83]
-    ], '#253745');
-
-    drawRidgeLayer(width, height, [
-      [0.0, 0.97],
-      [0.2, 0.90],
-      [0.42, 0.95],
-      [0.67, 0.88],
-      [0.88, 0.94],
-      [1.0, 0.90]
-    ], '#06141B');
+    // Subtle faint coordinate dots
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+    for (let gx = 40; gx < width; gx += 60) {
+      for (let gy = 40; gy < height; gy += 60) {
+        ctx.beginPath();
+        ctx.arc(gx, gy, 1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
 
     const visible = getVisibleStops();
     if (!visible.length) return;
@@ -218,59 +182,61 @@
       y: height * stop.ny
     }));
 
+    // Curved dashed route trail
     if (points.length > 1) {
       ctx.save();
-      ctx.setLineDash([5, 5]);
-      ctx.strokeStyle = '#9BA8AB';
-      ctx.lineWidth = 1.8;
+      ctx.setLineDash([6, 6]);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.52)';
+      ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(points[0].x, points[0].y);
       for (let i = 1; i < points.length; i++) {
         const prev = points[i - 1];
         const curr = points[i];
         const midX = (prev.x + curr.x) / 2;
-        const arcLift = (i % 2 === 1 ? -1 : 1) * 20;
+        const arcLift = (i % 2 === 1 ? -1 : 1) * 22;
         ctx.bezierCurveTo(midX, prev.y + arcLift, midX, curr.y + arcLift, curr.x, curr.y);
       }
       ctx.stroke();
       ctx.restore();
     }
 
+    // Stop dots & non-overlapping labels
     pinHitboxes = [];
     points.forEach((pt, idx) => {
       const isSelected = pt.stop.id === selectedStopId;
 
       if (isSelected) {
-        ctx.fillStyle = 'rgba(204, 208, 207, 0.16)';
+        ctx.fillStyle = 'rgba(217, 119, 54, 0.28)';
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 15, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 16, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      ctx.fillStyle = isSelected ? '#CCD0CF' : '#4A5C6A';
-      ctx.strokeStyle = '#CCD0CF';
-      ctx.lineWidth = 1.8;
+      ctx.fillStyle = isSelected ? '#D97736' : '#16191D';
+      ctx.strokeStyle = isSelected ? '#FFFFFF' : '#D97736';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(pt.x, pt.y, isSelected ? 6.5 : 4.8, 0, Math.PI * 2);
+      ctx.arc(pt.x, pt.y, isSelected ? 7 : 5, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
       const alignRight = pt.stop.align === 'right';
       const placeAbove = pt.stop.labelPos === 'top';
-      const textX = alignRight ? pt.x - 10 : pt.x + 8;
-      const line1Y = placeAbove ? pt.y - 26 : pt.y + 18;
-      const line2Y = line1Y + 14;
+      const textX = alignRight ? pt.x - 12 : pt.x + 10;
+      const line1Y = placeAbove ? pt.y - 26 : pt.y + 20;
+      const line2Y = line1Y + 15;
 
       ctx.textAlign = alignRight ? 'right' : 'left';
       ctx.font = '700 11px "Space Grotesk", sans-serif';
-      ctx.fillStyle = isSelected ? '#CCD0CF' : '#9BA8AB';
+      ctx.fillStyle = isSelected ? '#FDBA74' : 'rgba(255, 255, 255, 0.72)';
       ctx.fillText(`${pt.stop.day} (${idx + 1})`, textX, line1Y);
 
-      ctx.font = '500 11px "Plus Jakarta Sans", sans-serif';
-      ctx.fillStyle = isSelected ? '#CCD0CF' : 'rgba(204, 208, 207, 0.82)';
+      ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
       ctx.fillText(pt.stop.title, textX, line2Y);
 
-      pinHitboxes.push({ stopId: pt.stop.id, x: pt.x, y: pt.y, r: 22 });
+      pinHitboxes.push({ stopId: pt.stop.id, x: pt.x, y: pt.y, r: 24 });
     });
   }
 
