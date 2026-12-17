@@ -3,147 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UniversalRoam — Editorial Travel &amp; Route Planner</title>
+  <title>UniversalRoam — Editorial Travel Routes, Map & Trip Planner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/csstheme.css" />
 </head>
 <body>
   <header class="roam-header">
-    <nav class="roam-container roam-nav" aria-label="Primary Navigation">
-      <a href="#top" class="roam-brand" aria-label="UniversalRoam Home">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
-          <polygon points="12,5.5 15.2,12 12,18.5 8.8,12" fill="currentColor" />
+    <div class="roam-container roam-nav">
+      <a href="#top" class="roam-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="#CCD0CF" stroke-width="1.8" />
+          <path d="M12 6.5L15.5 15.5L12 13.4L8.5 15.5L12 6.5Z" fill="#9BA8AB" />
         </svg>
         <span>UniversalRoam</span>
       </a>
 
       <ul class="roam-nav__links">
-        <li><a href="#featured-blogs">Stories</a></li>
+        <li><a href="#stories" class="is-active">Stories</a></li>
         <li><a href="#roam-map">Roam Map</a></li>
         <li><a href="#money-suite">Budget &amp; Split</a></li>
         <li><a href="#bucket-list">Bucket List</a></li>
-        <li><a href="#partner-hub">Partners</a></li>
+        <li><a href="#partners">Partners</a></li>
       </ul>
 
       <div class="roam-nav__actions">
-        <button type="button" class="btn btn-ghost btn-sm" id="open-ai-drawer">AI Assistant</button>
-        <a href="#roam-map" class="btn btn-primary btn-sm">Explore Pins</a>
+        <button type="button" id="open-ai-drawer" class="btn btn-primary btn-sm">AI Assistant</button>
+        <a href="#roam-map" class="btn btn-ghost btn-sm">Explore Pins</a>
       </div>
-    </nav>
+    </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- Hero Section with Built-in Slate Mountain & Trail Artwork -->
     <section class="roam-hero">
-      <div class="roam-container roam-hero__grid">
-        <div>
-          <span class="eyebrow">UNIVERSALROAM.COM • EDITORIAL ROUTES</span>
-          <h1 class="heading-xl">Quiet trails, real routes, and every story mapped.</h1>
-          <p class="lead-copy" style="margin-top: 16px;">
-            Explore route stories, an interactive destination map, trip budget &amp; expense tools,
-            and bucket lists in one cohesive slate editorial layout.
-          </p>
-          <div class="roam-hero__cta">
-            <a href="#featured-blogs" class="btn btn-primary">Explore Stories</a>
-            <a href="#roam-map" class="btn btn-ghost">Interactive Map</a>
+      <div class="roam-container">
+        <div class="roam-hero__grid">
+          <div>
+            <span class="eyebrow">UNIVERSALROAM.COM • EDITORIAL ROUTES</span>
+            <h1 class="heading-xl">Quiet trails, real routes, and every story mapped.</h1>
+            <p class="lead-copy" style="margin-top:14px;">
+              Explore route stories, an interactive destination map, trip budget &amp; expense tools, and bucket lists in one cohesive dark slate layout.
+            </p>
+            <div class="roam-hero__cta">
+              <a href="#stories" class="btn btn-primary">Explore Stories</a>
+              <a href="#roam-map" class="btn btn-ghost">Interactive Map</a>
+            </div>
+          </div>
+
+          <div class="hero-art-card">
+            <div class="hero-art-card__canvas">
+              <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#06141B" />
+                    <stop offset="55%" stop-color="#253745" />
+                    <stop offset="100%" stop-color="#11212D" />
+                  </linearGradient>
+                </defs>
+                <rect width="600" height="320" fill="url(#skyGrad)" />
+                <circle cx="465" cy="84" r="34" fill="#4A5C6A" opacity="0.35" />
+                <polygon points="0,235 125,130 250,210 390,112 600,225 600,320 0,320" fill="#172A38" />
+                <polygon points="0,268 170,175 315,248 475,155 600,240 600,320 0,320" fill="#253745" />
+                <polygon points="0,296 210,225 385,282 600,215 600,320 0,320" fill="#06141B" />
+                <path d="M95 225 Q 220 145, 345 205 T 535 178" fill="none" stroke="#CCD0CF" stroke-width="2" stroke-dasharray="6 6" opacity="0.85" />
+                <circle cx="95" cy="225" r="5" fill="#CCD0CF" />
+                <circle cx="345" cy="205" r="5" fill="#9BA8AB" />
+                <circle cx="535" cy="178" r="5" fill="#CCD0CF" />
+              </svg>
+            </div>
+            <div class="hero-art-card__footer">
+              <div>
+                <div class="heading-md" style="font-size:1rem;">Ridge, Coast &amp; Heritage Routes</div>
+                <div class="meta-text">Curated stops • Daily cost estimates • Route notes</div>
+              </div>
+              <span class="meta-text">universalroam.com</span>
+            </div>
           </div>
         </div>
 
-        <!-- Default Visual Scene (Replace anytime by placing assets/images/hero.jpg) -->
-        <div class="hero-showcase">
-          <div class="hero-showcase__art">
-            <img
-              src="assets/images/hero.jpg"
-              alt="UniversalRoam route horizon"
-              onerror="this.remove();"
-            />
-            <svg class="hero-showcase__fallback" viewBox="0 0 600 255" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <circle cx="470" cy="64" r="32" fill="#CCD0CF" opacity="0.18" />
-              <path d="M0 175 L125 102 L235 158 L375 82 L600 165 L600 255 L0 255 Z" fill="#253745" opacity="0.85" />
-              <path d="M0 206 Q190 148 360 194 T600 176 L600 255 L0 255 Z" fill="#06141B" opacity="0.9" />
-              <path d="M60 218 C195 175, 345 198, 520 120" fill="none" stroke="#9BA8AB" stroke-width="2" stroke-dasharray="6 6" opacity="0.6" />
-            </svg>
+        <!-- Quick Route Filter Bar -->
+        <form id="quick-route-search" class="search-strip">
+          <div class="field-group">
+            <label for="search-destination">Destination or Trail</label>
+            <input id="search-destination" type="text" class="roam-input" placeholder="e.g., Matheran, Mumbai, Patan..." />
           </div>
-          <div class="hero-showcase__meta">
-            <span>Ridge, Coast &amp; Heritage Routes</span>
-            <span class="meta-text">universalroam.com</span>
+          <div class="field-group">
+            <label for="search-style">Route Mood</label>
+            <select id="search-style" class="roam-input">
+              <option value="all">All Route Styles</option>
+              <option value="published">Published Stories</option>
+              <option value="bucket-list">Bucket List Trails</option>
+            </select>
           </div>
-        </div>
+          <div class="field-group">
+            <label for="search-days">Trip Duration</label>
+            <input id="search-days" type="number" min="1" max="30" value="4" class="roam-input mono-num" />
+          </div>
+          <div style="align-self:end;">
+            <button type="submit" class="btn btn-primary" style="width:100%;">Jump to Stop</button>
+          </div>
+        </form>
       </div>
     </section>
 
-    <!-- Editorial Blog Cards Section with Distinct Default Visuals -->
-    <section id="featured-blogs" class="roam-section">
+    <!-- Stories Section with Built-in SVG Scenes -->
+    <section id="stories" class="roam-section roam-section--band">
       <div class="roam-container">
         <div class="section-head">
           <div>
             <span class="eyebrow">FEATURED ROUTE STORIES</span>
             <h2 class="heading-lg">Visual route cards ready from day one.</h2>
           </div>
+          <p class="meta-text">Built-in vector landscapes &amp; architecture scenes in matching slate tones.</p>
         </div>
 
         <div class="blog-grid">
-          <!-- Card 1: Hills & Trails (Swap with assets/images/blog-1.jpg anytime) -->
           <article class="editorial-card">
-            <div class="editorial-card__media editorial-card__media--ridge">
-              <img src="assets/images/blog-1.jpg" alt="Matheran Ridge trail" onerror="this.remove();" />
-              <svg class="editorial-card__fallback" viewBox="0 0 400 185" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <path d="M0 135 L95 72 L180 124 L295 54 L400 118 L400 185 L0 185 Z" fill="#4A5C6A" opacity="0.45" />
-                <path d="M0 155 Q150 112 400 148 L400 185 L0 185 Z" fill="#06141B" opacity="0.72" />
+            <div class="editorial-card__media">
+              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="400" height="220" fill="#11212D" />
+                <polygon points="0,175 110,85 215,155 320,72 400,140 400,220 0,220" fill="#253745" />
+                <polygon points="0,198 155,125 285,182 400,130 400,220 0,220" fill="#06141B" />
+                <circle cx="315" cy="58" r="22" fill="#4A5C6A" opacity="0.45" />
               </svg>
             </div>
             <div class="editorial-card__body">
-              <span class="eyebrow" style="margin-bottom:0;">01 • HILLS &amp; TRAILS</span>
+              <span class="eyebrow">01 • HILLS &amp; TRAILS</span>
               <h3 class="heading-md">Matheran Monsoon Ridge</h3>
-              <p class="editorial-card__excerpt">
-                Mist-covered forest walks, quiet viewpoints, and calm pacing away from traffic.
-              </p>
+              <p class="editorial-card__excerpt">Mist-covered forest walks, quiet viewpoints, and calm pacing away from traffic.</p>
               <a href="#roam-map" class="btn btn-ghost btn-sm">Locate on Map</a>
             </div>
           </article>
 
-          <!-- Card 2: Coastal Walk (Swap with assets/images/blog-2.jpg anytime) -->
           <article class="editorial-card">
-            <div class="editorial-card__media editorial-card__media--coast">
-              <img src="assets/images/blog-2.jpg" alt="South Mumbai coastal promenade" onerror="this.remove();" />
-              <svg class="editorial-card__fallback" viewBox="0 0 400 185" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <circle cx="310" cy="52" r="24" fill="#CCD0CF" opacity="0.16" />
-                <path d="M0 124 Q110 106 215 126 T400 120 L400 185 L0 185 Z" fill="#253745" opacity="0.75" />
-                <path d="M0 150 Q140 134 400 154 L400 185 L0 185 Z" fill="#06141B" opacity="0.82" />
+            <div class="editorial-card__media">
+              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="400" height="220" fill="#06141B" />
+                <rect x="0" y="128" width="400" height="92" fill="#172A38" />
+                <path d="M0 128 Q 100 118, 200 128 T 400 128" fill="none" stroke="#9BA8AB" stroke-width="1.5" opacity="0.6" />
+                <polygon points="0,132 95,62 185,132" fill="#253745" />
+                <circle cx="290" cy="66" r="24" fill="#4A5C6A" opacity="0.4" />
               </svg>
             </div>
             <div class="editorial-card__body">
-              <span class="eyebrow" style="margin-bottom:0;">02 • COASTAL WALK</span>
+              <span class="eyebrow">02 • COASTAL WALK</span>
               <h3 class="heading-md">South Mumbai Seafront</h3>
-              <p class="editorial-card__excerpt">
-                Evening coastal air, classic architecture, and practical transit timing.
-              </p>
+              <p class="editorial-card__excerpt">Evening coastal air, classic architecture, and practical local transit timing.</p>
               <a href="#roam-map" class="btn btn-ghost btn-sm">Locate on Map</a>
             </div>
           </article>
 
-          <!-- Card 3: Heritage (Swap with assets/images/blog-3.jpg anytime) -->
           <article class="editorial-card">
-            <div class="editorial-card__media editorial-card__media--heritage">
-              <img src="assets/images/blog-3.jpg" alt="Patan heritage stepwells" onerror="this.remove();" />
-              <svg class="editorial-card__fallback" viewBox="0 0 400 185" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect x="65" y="42" width="270" height="100" rx="8" fill="none" stroke="#CCD0CF" stroke-width="1.2" opacity="0.25" />
-                <line x1="65" y1="76" x2="335" y2="76" stroke="#9BA8AB" stroke-width="1.2" opacity="0.25" />
-                <line x1="65" y1="108" x2="335" y2="108" stroke="#9BA8AB" stroke-width="1.2" opacity="0.25" />
+            <div class="editorial-card__media">
+              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="400" height="220" fill="#11212D" />
+                <path d="M60 220 V95 A 65 65 0 0 1 190 95 V220" fill="none" stroke="#4A5C6A" stroke-width="2" />
+                <path d="M210 220 V110 A 55 55 0 0 1 320 110 V220" fill="none" stroke="#9BA8AB" stroke-width="1.6" opacity="0.7" />
+                <line x1="40" y1="165" x2="360" y2="165" stroke="#253745" stroke-width="2" />
               </svg>
             </div>
             <div class="editorial-card__body">
-              <span class="eyebrow" style="margin-bottom:0;">03 • HERITAGE</span>
+              <span class="eyebrow">03 • HERITAGE</span>
               <h3 class="heading-md">Patan Stepwells &amp; Lanes</h3>
-              <p class="editorial-card__excerpt">
-                Carved stone geometry, local craft heritage, and unhurried morning routes.
-              </p>
+              <p class="editorial-card__excerpt">Carved stone geometry, local craft heritage, and unhurried morning routes.</p>
               <a href="#roam-map" class="btn btn-ghost btn-sm">Locate on Map</a>
             </div>
           </article>
@@ -151,7 +175,7 @@
       </div>
     </section>
 
-    <!-- Interactive Map + Route Timeline -->
+    <!-- Interactive Map Section -->
     <section id="roam-map" class="roam-section">
       <div class="roam-container">
         <div class="section-head">
@@ -159,7 +183,7 @@
             <span class="eyebrow">INTERACTIVE ROAM MAP</span>
             <h2 class="heading-lg">Every stop connected along your route.</h2>
           </div>
-          <div class="map-toolbar" role="group" aria-label="Filter map pins">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="chip-btn is-active" data-map-filter="all">All Pins</button>
             <button type="button" class="chip-btn" data-map-filter="published">Published Blogs</button>
             <button type="button" class="chip-btn" data-map-filter="bucket-list">Bucket List</button>
@@ -168,44 +192,43 @@
 
         <div class="map-shell">
           <div class="map-stage">
-            <canvas id="roam-canvas-map" aria-label="Interactive travel route map"></canvas>
+            <canvas id="roam-canvas-map"></canvas>
           </div>
 
-          <aside class="map-inspector" aria-live="polite">
+          <aside class="map-inspector">
             <div>
-              <span class="eyebrow" id="inspector-category">DESTINATION PREVIEW</span>
-              <h3 class="heading-md" id="inspector-title">Select a pin on the map</h3>
-              <p class="meta-text" id="inspector-location" style="margin-top: 4px;"></p>
-              <p class="editorial-card__excerpt" id="inspector-excerpt" style="margin-top: 12px;">
-                Click any pin or stop below to preview route details or apply its daily cost.
+              <span id="inspector-category" class="eyebrow">STOP 1 • PUBLISHED STORY • HERITAGE</span>
+              <h3 id="inspector-title" class="heading-lg" style="font-size:1.45rem;">Patan Stepwells</h3>
+              <p id="inspector-location" class="meta-text" style="margin-top:4px;">Patan, Gujarat • Est. ₹1,600/day</p>
+              <p id="inspector-excerpt" class="lead-copy" style="margin-top:12px;font-size:0.94rem;">
+                Morning trail through carved stone stepwells, old lanes, and craft pockets.
               </p>
             </div>
 
-            <div class="roam-hero__cta" style="margin-top: 0;">
-              <a href="#story-reader-box" id="inspector-blog-link" class="btn btn-primary btn-sm">Read Route Note</a>
-              <button type="button" id="inspector-budget-btn" class="btn btn-ghost btn-sm">Use Daily Budget</button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="inspector-blog-link" class="btn btn-ghost btn-sm">Read Route Note</button>
+              <button type="button" id="inspector-budget-btn" class="btn btn-primary btn-sm">Use Daily Budget</button>
             </div>
           </aside>
         </div>
 
-        <div class="route-strip" id="route-timeline-strip" aria-label="Route stops"></div>
-
-        <div class="suite-panel" id="story-reader-box" style="margin-top: 20px;" hidden>
-          <div class="section-head" style="margin-bottom: 10px;">
+        <div id="story-reader-box" class="roam-card" style="margin-top:18px;" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
             <div>
-              <span class="eyebrow">ROUTE NOTE</span>
-              <h3 class="heading-md" id="story-reader-title"></h3>
-              <p class="meta-text" id="story-reader-meta" style="margin-top: 4px;"></p>
+              <span id="story-reader-meta" class="eyebrow">ROUTE NOTE</span>
+              <h3 id="story-reader-title" class="heading-md"></h3>
             </div>
-            <button type="button" class="btn btn-ghost btn-sm" id="close-story-reader">Close</button>
+            <button type="button" id="close-story-reader" class="btn btn-ghost btn-sm">Close</button>
           </div>
-          <p class="editorial-card__excerpt" id="story-reader-body"></p>
+          <p id="story-reader-body" class="lead-copy"></p>
         </div>
+
+        <div id="route-timeline-strip" class="route-strip"></div>
       </div>
     </section>
 
-    <!-- Money Suite -->
-    <section id="money-suite" class="roam-section">
+    <!-- Money & Split Suite -->
+    <section id="money-suite" class="roam-section roam-section--band">
       <div class="roam-container">
         <div class="section-head">
           <div>
@@ -215,75 +238,81 @@
         </div>
 
         <div class="suite-panel">
-          <div class="suite-tabs" role="tablist">
-            <button type="button" class="tab-btn is-active" data-tool-tab="budget">Budget Calculator</button>
-            <button type="button" class="tab-btn" data-tool-tab="expense">Expense Tracker</button>
-            <button type="button" class="tab-btn" data-tool-tab="split">Room / Group Split</button>
+          <div class="suite-tabs">
+            <button type="button" class="tab-btn is-active" data-suite-tab="calculator">Budget Calculator</button>
+            <button type="button" class="tab-btn" data-suite-tab="expenses">Expense Tracker</button>
+            <button type="button" class="tab-btn" data-suite-tab="split">Room / Group Split</button>
           </div>
 
-          <div id="tool-budget" data-tool-panel="budget">
+          <div id="tab-calculator" class="suite-tab-panel">
             <div class="field-grid">
               <div class="field-group">
                 <label for="calc-days">Days</label>
-                <input type="number" id="calc-days" class="roam-input" min="1" value="4" />
+                <input id="calc-days" type="number" min="1" value="4" class="roam-input mono-num" />
               </div>
               <div class="field-group">
                 <label for="calc-daily-cost">Est. Daily Cost (₹)</label>
-                <input type="number" id="calc-daily-cost" class="roam-input" min="0" value="2200" />
+                <input id="calc-daily-cost" type="number" min="0" step="100" value="2200" class="roam-input mono-num" />
               </div>
               <div class="field-group">
-                <label for="calc-transit">Transit &amp; Stay Buffer (₹)</label>
-                <input type="number" id="calc-transit" class="roam-input" min="0" value="3000" />
+                <label for="calc-buffer">Transit &amp; Stay Buffer (₹)</label>
+                <input id="calc-buffer" type="number" min="0" step="100" value="3000" class="roam-input mono-num" />
               </div>
               <div class="field-group">
                 <label for="calc-travelers">Travelers</label>
-                <input type="number" id="calc-travelers" class="roam-input" min="1" value="2" />
+                <input id="calc-travelers" type="number" min="1" value="2" class="roam-input mono-num" />
               </div>
             </div>
             <div class="stat-strip">
               <div class="stat-box">
                 <div class="stat-box__label">Estimated Total</div>
-                <div class="stat-box__value mono-num" id="calc-total-out">₹11,800</div>
+                <div id="calc-total-out" class="stat-box__value mono-num">₹11,800</div>
               </div>
               <div class="stat-box">
                 <div class="stat-box__label">Per Traveler</div>
-                <div class="stat-box__value mono-num" id="calc-per-person-out">₹5,900</div>
+                <div id="calc-per-person-out" class="stat-box__value mono-num">₹5,900</div>
               </div>
             </div>
           </div>
 
-          <div id="tool-expense" data-tool-panel="expense" hidden>
+          <div id="tab-expenses" class="suite-tab-panel" hidden>
             <div class="field-grid">
               <div class="field-group">
-                <label for="expense-label">Expense Note</label>
-                <input type="text" id="expense-label" class="roam-input" placeholder="Train tickets, stay, food" />
+                <label for="exp-title">Expense Note</label>
+                <input id="exp-title" type="text" placeholder="e.g., Local train & tea" class="roam-input" />
               </div>
               <div class="field-group">
-                <label for="expense-amount">Amount (₹)</label>
-                <input type="number" id="expense-amount" class="roam-input" min="0" placeholder="1200" />
+                <label for="exp-amount">Amount (₹)</label>
+                <input id="exp-amount" type="number" min="1" placeholder="650" class="roam-input mono-num" />
               </div>
-              <div class="field-group" style="justify-content: flex-end;">
-                <button type="button" id="add-expense-btn" class="btn btn-primary">Add Expense</button>
-              </div>
-            </div>
-            <ul class="item-list" id="expense-list"></ul>
-          </div>
-
-          <div id="tool-split" data-tool-panel="split" hidden>
-            <div class="field-grid">
-              <div class="field-group">
-                <label for="split-bill">Total Room / Group Bill (₹)</label>
-                <input type="number" id="split-bill" class="roam-input" min="0" value="4800" />
-              </div>
-              <div class="field-group">
-                <label for="split-people">Split Between (People)</label>
-                <input type="number" id="split-people" class="roam-input" min="1" value="3" />
+              <div style="align-self:end;">
+                <button type="button" id="add-exp-btn" class="btn btn-primary" style="width:100%;">Add Expense</button>
               </div>
             </div>
             <div class="stat-strip">
               <div class="stat-box">
-                <div class="stat-box__label">Each Share</div>
-                <div class="stat-box__value mono-num" id="split-share-out">₹1,600</div>
+                <div class="stat-box__label">Logged Expenses</div>
+                <div id="exp-total-out" class="stat-box__value mono-num">₹0</div>
+              </div>
+            </div>
+            <ul id="exp-list" class="item-list"></ul>
+          </div>
+
+          <div id="tab-split" class="suite-tab-panel" hidden>
+            <div class="field-grid">
+              <div class="field-group">
+                <label for="split-bill">Shared Stay / Bill (₹)</label>
+                <input id="split-bill" type="number" min="0" value="4800" class="roam-input mono-num" />
+              </div>
+              <div class="field-group">
+                <label for="split-people">Split Between (People)</label>
+                <input id="split-people" type="number" min="1" value="3" class="roam-input mono-num" />
+              </div>
+            </div>
+            <div class="stat-strip">
+              <div class="stat-box">
+                <div class="stat-box__label">Each Person Pays</div>
+                <div id="split-each-out" class="stat-box__value mono-num">₹1,600</div>
               </div>
             </div>
           </div>
@@ -291,7 +320,7 @@
       </div>
     </section>
 
-    <!-- Bucket List -->
+    <!-- Bucket List & Partners -->
     <section id="bucket-list" class="roam-section">
       <div class="roam-container">
         <div class="section-head">
@@ -302,83 +331,209 @@
         </div>
 
         <div class="suite-panel">
-          <div class="field-grid">
-            <div class="field-group">
-              <label for="bucket-place-input">Add Destination or Trail</label>
-              <input type="text" id="bucket-place-input" class="roam-input" placeholder="e.g., Saputara monsoon walk" />
-            </div>
-            <div class="field-group" style="justify-content: flex-end;">
-              <button type="button" id="add-bucket-btn" class="btn btn-primary">Add to Bucket List</button>
-            </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <input id="bucket-input" type="text" class="roam-input" style="flex:1;min-width:220px;" placeholder="Add Destination or Trail (e.g., Saputara monsoon walk)" />
+            <button type="button" id="add-bucket-btn" class="btn btn-primary">Add to Bucket List</button>
           </div>
-          <ul class="item-list" id="bucket-list-items"></ul>
+          <ul id="bucket-list-items" class="item-list"></ul>
         </div>
-      </div>
-    </section>
 
-    <!-- Partners / Affiliates -->
-    <section id="partner-hub" class="roam-section">
-      <div class="roam-container">
-        <div class="grid-2">
+        <div id="partners" class="grid-2" style="margin-top:24px;">
           <div class="roam-card">
             <span class="eyebrow">AFFILIATES &amp; PARTNERS</span>
-            <h2 class="heading-md">Stays, Gear &amp; Travel Collaborations</h2>
-            <p class="editorial-card__excerpt">
-              Affiliate collaborations, curated stays, and gear partnerships tailored to slow, route-focused travel.
-            </p>
-            <a href="#roam-map" class="btn btn-ghost btn-sm">Explore Map</a>
+            <h3 class="heading-md">Stays, Gear &amp; Travel Collaborations</h3>
+            <p class="meta-text">Affiliate collaborations, curated stays, and gear partnerships tailored to slow, route-focused travel.</p>
+            <div><a href="#roam-map" class="btn btn-ghost btn-sm">Explore Map</a></div>
           </div>
-
           <div class="roam-card">
             <span class="eyebrow">EDITORIAL STRUCTURE</span>
-            <h2 class="heading-md">Designed to Grow With Your Routes</h2>
-            <p class="editorial-card__excerpt">
-              Sections stay clean and structured as you add new destinations and guides over time.
-            </p>
-            <a href="#bucket-list" class="btn btn-primary btn-sm">Open Bucket List</a>
+            <h3 class="heading-md">Designed to Grow With Your Routes</h3>
+            <p class="meta-text">Sections stay clean and structured as you add new destinations and guides over time.</p>
+            <div><a href="#bucket-list" class="btn btn-ghost btn-sm">Open Bucket List</a></div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- AI Drawer -->
-  <aside class="ai-drawer" id="ai-drawer" aria-label="AI Travel Assistant">
-    <div class="ai-drawer__head">
-      <div>
-        <span class="eyebrow" style="margin-bottom: 2px;">AI ASSISTANT</span>
-        <h2 class="heading-md">Trip &amp; Route Helper</h2>
-      </div>
-      <button type="button" class="btn btn-ghost btn-sm" id="close-ai-drawer">Close</button>
-    </div>
-    <div class="ai-drawer__messages" id="ai-messages">
-      <div class="ai-msg ai-msg--assistant">
-        Ask about route planning, budget estimates, room splits, or bucket list stops.
-      </div>
-    </div>
-    <form class="ai-drawer__foot" id="ai-form">
-      <input type="text" id="ai-input" class="roam-input" placeholder="Ask something..." autocomplete="off" />
-      <button type="submit" class="btn btn-primary btn-sm">Send</button>
-    </form>
-  </aside>
-
-  <!-- Clean Footer -->
   <footer class="roam-footer">
     <div class="roam-container roam-footer__inner">
-      <a href="#top" class="roam-brand">UniversalRoam</a>
+      <span class="heading-md" style="font-size:1rem;">UniversalRoam</span>
       <ul class="roam-footer__links">
-        <li><a href="#featured-blogs">Stories</a></li>
+        <li><a href="#stories">Stories</a></li>
         <li><a href="#roam-map">Roam Map</a></li>
         <li><a href="#money-suite">Budget &amp; Split</a></li>
         <li><a href="#bucket-list">Bucket List</a></li>
-        <li><a href="#partner-hub">Partners</a></li>
       </ul>
     </div>
   </footer>
 
+  <!-- AI Route Drawer -->
+  <aside id="ai-drawer" class="ai-drawer" aria-label="AI Route Assistant">
+    <div class="ai-drawer__head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:2px;">ROUTE COPILOT</span>
+        <div class="heading-md">UniversalRoam Assistant</div>
+      </div>
+      <button type="button" id="close-ai-drawer" class="btn btn-ghost btn-sm">Close</button>
+    </div>
+    <div id="ai-messages" class="ai-drawer__messages">
+      <div class="ai-msg ai-msg--assistant">
+        Ask me about route pacing, daily budgets, or jump straight to a stop on the map.
+      </div>
+    </div>
+    <form id="ai-form" class="ai-drawer__foot">
+      <input id="ai-input" type="text" class="roam-input" placeholder="e.g., 3 day budget for Matheran" required />
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </aside>
+
   <script src="js/map.js"></script>
-  <script src="js/money-suite.js"></script>
-  <script src="js/bucket-ai.js"></script>
-  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      // Suite Tabs
+      document.querySelectorAll('[data-suite-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-suite-tab]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const tab = btn.getAttribute('data-suite-tab');
+          document.querySelectorAll('.suite-tab-panel').forEach((panel) => {
+            panel.hidden = panel.id !== `tab-${tab}`;
+          });
+        });
+      });
+
+      // Budget Calculator
+      const daysEl = document.getElementById('calc-days');
+      const dailyEl = document.getElementById('calc-daily-cost');
+      const bufferEl = document.getElementById('calc-buffer');
+      const travEl = document.getElementById('calc-travelers');
+      const totalOut = document.getElementById('calc-total-out');
+      const perPersonOut = document.getElementById('calc-per-person-out');
+
+      function recalcBudget() {
+        const days = Math.max(1, Number(daysEl.value) || 1);
+        const daily = Math.max(0, Number(dailyEl.value) || 0);
+        const buffer = Math.max(0, Number(bufferEl.value) || 0);
+        const trav = Math.max(1, Number(travEl.value) || 1);
+        const total = days * daily + buffer;
+        const perPerson = Math.round(total / trav);
+        totalOut.textContent = `₹${total.toLocaleString('en-IN')}`;
+        perPersonOut.textContent = `₹${perPerson.toLocaleString('en-IN')}`;
+      }
+      [daysEl, dailyEl, bufferEl, travEl].forEach((el) => el.addEventListener('input', recalcBudget));
+      recalcBudget();
+
+      // Expenses
+      const expTitle = document.getElementById('exp-title');
+      const expAmount = document.getElementById('exp-amount');
+      const addExpBtn = document.getElementById('add-exp-btn');
+      const expList = document.getElementById('exp-list');
+      const expTotalOut = document.getElementById('exp-total-out');
+      let expTotal = 0;
+
+      addExpBtn.addEventListener('click', () => {
+        const note = expTitle.value.trim() || 'Trip expense';
+        const amt = Number(expAmount.value) || 0;
+        if (amt <= 0) return;
+        expTotal += amt;
+        expTotalOut.textContent = `₹${expTotal.toLocaleString('en-IN')}`;
+        const li = document.createElement('li');
+        li.className = 'item-row';
+        li.innerHTML = `<span>${note}</span><strong class="mono-num">₹${amt.toLocaleString('en-IN')}</strong>`;
+        expList.prepend(li);
+        expTitle.value = '';
+        expAmount.value = '';
+      });
+
+      // Split
+      const splitBill = document.getElementById('split-bill');
+      const splitPeople = document.getElementById('split-people');
+      const splitEachOut = document.getElementById('split-each-out');
+      function recalcSplit() {
+        const bill = Math.max(0, Number(splitBill.value) || 0);
+        const people = Math.max(1, Number(splitPeople.value) || 1);
+        splitEachOut.textContent = `₹${Math.round(bill / people).toLocaleString('en-IN')}`;
+      }
+      splitBill.addEventListener('input', recalcSplit);
+      splitPeople.addEventListener('input', recalcSplit);
+      recalcSplit();
+
+      // Bucket List
+      const bucketInput = document.getElementById('bucket-input');
+      const addBucketBtn = document.getElementById('add-bucket-btn');
+      const bucketListEl = document.getElementById('bucket-list-items');
+      const defaults = [
+        'Spiti Valley monsoon-safe window planning',
+        'Kutch white desert winter evening walk',
+        'Udaipur slow lakefront & old lanes'
+      ];
+
+      function appendBucketItem(text) {
+        const li = document.createElement('li');
+        li.className = 'item-row';
+        const span = document.createElement('span');
+        span.textContent = text;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn btn-ghost btn-sm';
+        del.textContent = 'Remove';
+        del.addEventListener('click', () => li.remove());
+        li.append(span, del);
+        bucketListEl.appendChild(li);
+      }
+
+      defaults.forEach(appendBucketItem);
+      addBucketBtn.addEventListener('click', () => {
+        const val = bucketInput.value.trim();
+        if (!val) return;
+        appendBucketItem(val);
+        bucketInput.value = '';
+      });
+
+      // Search Bar sync
+      const searchForm = document.getElementById('quick-route-search');
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = (document.getElementById('search-destination').value || '').toLowerCase();
+        const days = Math.max(1, Number(document.getElementById('search-days').value) || 4);
+        daysEl.value = days;
+        recalcBudget();
+
+        if (q.includes('mumbai')) dailyEl.value = 2600;
+        else if (q.includes('matheran')) dailyEl.value = 2200;
+        else if (q.includes('patan')) dailyEl.value = 1600;
+        recalcBudget();
+
+        document.getElementById('roam-map').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // AI Drawer
+      const drawer = document.getElementById('ai-drawer');
+      document.getElementById('open-ai-drawer').addEventListener('click', () => drawer.classList.add('is-open'));
+      document.getElementById('close-ai-drawer').addEventListener('click', () => drawer.classList.remove('is-open'));
+
+      document.getElementById('ai-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('ai-input');
+        const msgBox = document.getElementById('ai-messages');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const userMsg = document.createElement('div');
+        userMsg.className = 'ai-msg ai-msg--user';
+        userMsg.textContent = text;
+        msgBox.appendChild(userMsg);
+
+        const botMsg = document.createElement('div');
+        botMsg.className = 'ai-msg ai-msg--assistant';
+        botMsg.textContent = 'Tip: Pick any stop on the Roam Map to load its daily estimate directly into the Budget Calculator.';
+        msgBox.appendChild(botMsg);
+
+        input.value = '';
+        msgBox.scrollTop = msgBox.scrollHeight;
+      });
+    })();
+  </script>
 </body>
 </html>
