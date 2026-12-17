@@ -1,151 +1,244 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UniversalRoam — Editorial Travel Routes, Map &amp; Trip Planner</title>
+  <title>UniversalRoam — Editorial Travel Routes, Map &amp; Trip Budget</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/csstheme.css" />
+  <script>
+    window.CONTACT_EMAIL = "hello@universalroam.com";
+    window.WP_CONTACT_ENDPOINT = "/wp-json/universalroam/v1/contact";
+    window.WP_POSTS_ENDPOINT = "/wp-json/wp/v2/posts?_embed&per_page=6";
+
+    window.DEFAULT_IMAGES = Object.freeze({
+      hero: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80",
+      heroFallback: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80",
+      mapBg: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80",
+      mapBgFallback: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80",
+      agra: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80",
+      delhi: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80",
+      goa: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80",
+      jaipur: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80",
+      rishikesh: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80",
+      pkgGoldenTriangle: "https://images.unsplash.com/photo-1524492412937-4961da51e40a?auto=format&fit=crop&w=1200&q=80",
+      pkgGoaCoast: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+      pkgHimalayanTrail: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80",
+      fallback: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80"
+    });
+
+    window.AFFILIATE_PACKAGES = [
+      {
+        id: "pkg-agra-delhi",
+        partnerName: "RoamStay India",
+        destination: "AGRA & DELHI CORRIDOR",
+        title: "Heritage Courtyards & Old Quarter Walk",
+        duration: "4 Days / 3 Nights",
+        priceFrom: "₹11,400",
+        highlights: [
+          "Boutique heritage stay with daily breakfast",
+          "Private station transfers & guided morning walk"
+        ],
+        image: window.DEFAULT_IMAGES.pkgGoldenTriangle,
+        affiliateUrl: "https://example.com/partners/heritage-corridor",
+        ctaLabel: "View Route Package"
+      },
+      {
+        id: "pkg-goa-coves",
+        partnerName: "CoastalTrail Stays",
+        destination: "SOUTH GOA COAST",
+        title: "Quiet Coves & Palm-Lined Slow Escape",
+        duration: "5 Days / 4 Nights",
+        priceFrom: "₹14,900",
+        highlights: [
+          "Guesthouse stay near calm southern coves",
+          "Airport pickup & sunset coastal cycle loop"
+        ],
+        image: window.DEFAULT_IMAGES.pkgGoaCoast,
+        affiliateUrl: "https://example.com/partners/south-goa-coves",
+        ctaLabel: "Check Availability"
+      },
+      {
+        id: "pkg-rishikesh-trails",
+        partnerName: "RidgeLine Expeditions",
+        destination: "RISHIKESH FOOTHILLS",
+        title: "Upper Ghat Walks & Riverbank Retreat",
+        duration: "3 Days / 2 Nights",
+        priceFrom: "₹8,600",
+        highlights: [
+          "Riverside eco-lodge stay with morning yoga",
+          "Guided foothill trail & evening ghat walk"
+        ],
+        image: window.DEFAULT_IMAGES.pkgHimalayanTrail,
+        affiliateUrl: "https://example.com/partners/rishikesh-trails",
+        ctaLabel: "Book With Partner"
+      }
+    ];
+
+    window.resolveRoamImageUrl = function resolveRoamImageUrl(post, fallbackKey) {
+      const wpMediaUrl =
+        post &&
+        typeof post === "object" &&
+        (post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || post.featured_image_url);
+      if (wpMediaUrl && typeof wpMediaUrl === "string" && wpMediaUrl.trim().length > 0) {
+        return wpMediaUrl.trim();
+      }
+      if (fallbackKey && window.DEFAULT_IMAGES[fallbackKey]) {
+        return window.DEFAULT_IMAGES[fallbackKey];
+      }
+      return window.DEFAULT_IMAGES.fallback;
+    };
+  </script>
 </head>
 <body>
-  <header id="roam-header" class="roam-header">
-    <div class="roam-container roam-nav">
-      <a href="#top" class="roam-brand">
-        <span class="roam-brand__dot" aria-hidden="true"></span>
-        <span>UniversalRoam</span>
-      </a>
-
-      <ul class="roam-nav__links">
-        <li><a href="#stories" class="is-active">Stories</a></li>
-        <li><a href="#roam-map">Roam Map</a></li>
-        <li><a href="#money-suite">Budget &amp; Split</a></li>
-        <li><a href="#bucket-list">Bucket List</a></li>
-        <li><a href="#partners">Partners</a></li>
-      </ul>
-
-      <div class="roam-nav__actions">
-        <button type="button" id="open-ai-drawer" class="btn btn-primary btn-sm">AI Assistant</button>
-        <a href="#roam-map" class="btn btn-ghost--hero btn-sm">Explore Pins</a>
-      </div>
-    </div>
-  </header>
-
   <main id="top">
-    <!-- Hero Section (Only Dark Section #1: #16191D + Full-Bleed Travel Photo) -->
-    <section class="roam-hero">
+    <!-- HERO BANNER (#16191D Charcoal + Full-bleed Photo + Non-sticky Absolute Header) -->
+    <section class="hero-section" aria-label="Hero Banner">
       <img
         id="hero-bg-img"
-        class="roam-hero__img"
-        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80"
-        alt="Dramatic mountain valley and lake landscape"
+        class="hero-bg-img"
+        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80"
+        alt="Scenic mountain valley along a travel route"
         loading="eager"
-        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80';"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80';"
       />
-      <div class="roam-hero__overlay" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
 
-      <div class="roam-container roam-hero__content">
-        <div class="roam-hero__copy">
-          <span class="eyebrow">UNIVERSALROAM.COM • EDITORIAL ROUTES</span>
+      <header id="roam-navbar" class="roam-nav" role="banner">
+        <div class="roam-container roam-nav-inner">
+          <a href="#top" class="brand-mark">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>UniversalRoam</span>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary Navigation">
+            <a href="#roam-map">Roam Map</a>
+            <a href="#stories">Blog Posts</a>
+            <a href="#money-suite">Budget/Tools</a>
+            <a href="#ai-assistant-trigger" data-open-ai-drawer="true">Universal Roam Assistant</a>
+            <a href="#contact">Contact</a>
+          </nav>
+
+          <div class="nav-actions">
+            <button type="button" id="nav-ai-btn" class="btn-accent" data-open-ai-drawer="true">Universal Roam Assistant</button>
+            <a href="#roam-map" class="btn-ghost">Explore Pins</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="roam-container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">UNIVERSALROAM.COM &bull; EDITORIAL ROUTES</span>
           <h1 class="heading-xl">Quiet trails, real routes, and every story mapped.</h1>
-          <p class="roam-hero__lead">
+          <p class="hero-lead">
             Explore route stories, an interactive destination map, trip budget &amp; expense tools, and bucket lists in one clean editorial travel hub.
           </p>
-          <div class="roam-hero__cta">
-            <a href="#stories" class="btn btn-primary">Explore Stories</a>
-            <a href="#roam-map" class="btn btn-ghost--hero">Interactive Map</a>
+
+          <div class="hero-cta-row">
+            <a href="#stories" class="btn-accent">Explore Stories</a>
+            <a href="#roam-map" class="btn-ghost">Interactive Map</a>
           </div>
         </div>
 
-        <!-- Clean #FFFFFF Search & Filter Bar -->
-        <form id="quick-route-search" class="search-strip">
+        <form id="roam-search-form" class="hero-search-bar" aria-label="Route Search and Filter">
           <div class="field-group">
-            <label for="search-destination">Destination or Trail</label>
-            <input id="search-destination" type="text" class="roam-input" placeholder="e.g., Matheran, Mumbai, Patan..." />
+            <label for="roam-destination-input">Destination or Route</label>
+            <input
+              id="roam-destination-input"
+              type="text"
+              placeholder="e.g. Agra, Delhi, Goa, Jaipur, Rishikesh..."
+              autocomplete="off"
+            />
           </div>
+
           <div class="field-group">
-            <label for="search-style">Route Mood</label>
-            <select id="search-style" class="roam-input">
+            <label for="roam-mood-select">Route Mood</label>
+            <select id="roam-mood-select">
               <option value="all">All Route Styles</option>
-              <option value="published">Published Stories</option>
-              <option value="bucket-list">Bucket List Trails</option>
+              <option value="heritage">Heritage &amp; Walks</option>
+              <option value="city">City &amp; Culture</option>
+              <option value="coastal">Coastal &amp; Slow</option>
+              <option value="mountain">Mountain &amp; Trails</option>
             </select>
           </div>
+
           <div class="field-group">
-            <label for="search-days">Trip Duration (Days)</label>
-            <input id="search-days" type="number" min="1" max="30" value="4" class="roam-input mono-num" />
+            <label for="roam-days-input">Trip Duration (Days)</label>
+            <input id="roam-days-input" type="number" min="1" max="60" value="4" />
           </div>
-          <button type="submit" class="btn btn-primary" style="height:42px;">Jump to Stop</button>
+
+          <button type="submit" id="roam-search-submit" class="btn-accent">Jump to Stop</button>
         </form>
       </div>
     </section>
 
-    <!-- Stories Section (#F7F8FA Light Editorial + Full-Bleed Photo Cards) -->
-    <section id="stories" class="roam-section">
+    <!-- BLOG POSTS / TRAVEL STORIES (Light Editorial) -->
+    <section id="stories" class="roam-section" aria-labelledby="stories-heading">
       <div class="roam-container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">FEATURED ROUTE STORIES</span>
-            <h2 class="heading-lg">Curated destinations with real photography.</h2>
+            <span class="eyebrow">FIELD NOTES &amp; JOURNEYS</span>
+            <h2 id="stories-heading" class="heading-lg">Stories from slow roads, cities, and quiet coasts.</h2>
+            <p class="muted-copy">Honest route notes, local walks, and unhurried travel guides from across the map.</p>
           </div>
-          <p class="meta-text">Auto-synced with WordPress featured images, with built-in photography fallbacks.</p>
         </div>
 
-        <div id="stories-grid" class="blog-grid">
-          <article class="editorial-card">
+        <div id="curated-stories-grid" class="editorial-grid">
+          <article class="editorial-card" data-stop-id="agra" data-mood="heritage">
             <img
-              class="editorial-card__img"
-              src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80"
-              alt="Misty mountain ridge trail"
+              class="editorial-card-img"
+              src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80"
+              alt="Agra heritage architecture at sunrise"
               loading="lazy"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80';"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80';"
             />
-            <div class="editorial-card__scrim" aria-hidden="true"></div>
-            <div class="editorial-card__body">
-              <span class="eyebrow">01 • HILLS &amp; TRAILS</span>
-              <h3 class="heading-md">Matheran Monsoon Ridge</h3>
-              <p class="editorial-card__excerpt">Mist-covered forest walks, quiet viewpoints, and calm pacing away from traffic.</p>
-              <div style="margin-top:6px;">
-                <a href="#roam-map" class="btn btn-ghost--hero btn-sm">Locate on Map</a>
+            <div class="editorial-card-overlay" aria-hidden="true"></div>
+            <div class="editorial-card-body">
+              <span class="editorial-card-badge">01 &bull; AGRA HERITAGE</span>
+              <h3 style="margin: 0; font-size: 1.25rem;">Agra</h3>
+              <p class="editorial-card-excerpt">Early-morning riverside walks, marble courtyards, and calm heritage lanes in Agra.</p>
+              <div>
+                <a href="#roam-map" data-locate-stop="agra" class="btn-ghost">Locate on Map</a>
               </div>
             </div>
           </article>
 
-          <article class="editorial-card">
+          <article class="editorial-card" data-stop-id="delhi" data-mood="city">
             <img
-              class="editorial-card__img"
-              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"
-              alt="Calm coastal horizon at sunset"
+              class="editorial-card-img"
+              src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80"
+              alt="Historic monument and boulevard in Delhi"
               loading="lazy"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80';"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80';"
             />
-            <div class="editorial-card__scrim" aria-hidden="true"></div>
-            <div class="editorial-card__body">
-              <span class="eyebrow">02 • COASTAL WALK</span>
-              <h3 class="heading-md">South Mumbai Seafront</h3>
-              <p class="editorial-card__excerpt">Evening coastal air, classic architecture, and practical local transit timing.</p>
-              <div style="margin-top:6px;">
-                <a href="#roam-map" class="btn btn-ghost--hero btn-sm">Locate on Map</a>
+            <div class="editorial-card-overlay" aria-hidden="true"></div>
+            <div class="editorial-card-body">
+              <span class="editorial-card-badge">02 &bull; DELHI TRAILS</span>
+              <h3 style="margin: 0; font-size: 1.25rem;">Delhi</h3>
+              <p class="editorial-card-excerpt">Tree-lined avenues, old quarters, and practical metro-linked routes across Delhi.</p>
+              <div>
+                <a href="#roam-map" data-locate-stop="delhi" class="btn-ghost">Locate on Map</a>
               </div>
             </div>
           </article>
 
-          <article class="editorial-card">
+          <article class="editorial-card" data-stop-id="goa" data-mood="coastal">
             <img
-              class="editorial-card__img"
-              src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1000&q=80"
-              alt="Historic stone heritage architecture in India"
+              class="editorial-card-img"
+              src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80"
+              alt="Coastal shoreline and palms in Goa"
               loading="lazy"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1000&q=80';"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80';"
             />
-            <div class="editorial-card__scrim" aria-hidden="true"></div>
-            <div class="editorial-card__body">
-              <span class="eyebrow">03 • HERITAGE</span>
-              <h3 class="heading-md">Patan Stepwells &amp; Lanes</h3>
-              <p class="editorial-card__excerpt">Carved stone geometry, local craft heritage, and unhurried morning routes.</p>
-              <div style="margin-top:6px;">
-                <a href="#roam-map" class="btn btn-ghost--hero btn-sm">Locate on Map</a>
+            <div class="editorial-card-overlay" aria-hidden="true"></div>
+            <div class="editorial-card-body">
+              <span class="editorial-card-badge">03 &bull; GOA COAST</span>
+              <h3 style="margin: 0; font-size: 1.25rem;">Goa</h3>
+              <p class="editorial-card-excerpt">Quiet coastal coves, palm-lined roads, and slow sunset walks along Goa.</p>
+              <div>
+                <a href="#roam-map" data-locate-stop="goa" class="btn-ghost">Locate on Map</a>
               </div>
             </div>
           </article>
@@ -153,8 +246,8 @@
       </div>
     </section>
 
-    <!-- Interactive Route Map Section (Only Dark Section #2: #16191D + Mountain Photo at 0.25 Opacity) -->
-    <section id="roam-map" class="roam-section roam-section--charcoal">
+    <!-- INTERACTIVE ROUTE MAP (#16191D Charcoal + 0.25 Mountain Photo + Full 1200x500 SVG) -->
+    <section id="roam-map" class="roam-section roam-section--charcoal" aria-labelledby="map-heading">
       <img
         id="map-bg-img"
         class="map-section-bg"
@@ -164,142 +257,256 @@
         loading="lazy"
         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80';"
       />
+
       <div class="roam-container map-section-inner">
         <div class="section-head">
           <div>
             <span class="eyebrow">INTERACTIVE ROAM MAP</span>
-            <h2 class="heading-lg" style="color:#FFFFFF;">Every stop connected along your route.</h2>
+            <h2 id="map-heading" class="heading-lg" style="color: #FFFFFF;">Every stop connected along your route.</h2>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="chip-btn is-active" data-map-filter="all">All Pins</button>
-            <button type="button" class="chip-btn" data-map-filter="published">Published Blogs</button>
-            <button type="button" class="chip-btn" data-map-filter="bucket-list">Bucket List</button>
+
+          <div class="nav-actions" role="group" aria-label="Map Pin Filter">
+            <button type="button" class="pill-btn is-active" data-map-filter="all">All Pins</button>
+            <button type="button" class="pill-btn" data-map-filter="published">Published Blogs</button>
+            <button type="button" class="pill-btn" data-map-filter="bucket">Bucket List</button>
           </div>
         </div>
 
         <div class="map-shell">
           <div class="map-stage">
-            <canvas id="roam-canvas-map"></canvas>
+            <svg
+              id="roam-route-svg"
+              viewBox="0 0 1200 500"
+              preserveAspectRatio="xMidYMid meet"
+              role="img"
+              aria-label="Complete Interactive Route Map across five stops"
+            >
+              <path
+                id="roam-dashed-route-path"
+                d="M 130 270 L 365 150 L 600 320 L 835 155 L 1070 270"
+                fill="none"
+                stroke="#D97736"
+                stroke-width="4"
+                stroke-dasharray="10 8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+              <text x="248" y="188" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-size="14" font-weight="600">Leg 1 &bull; 210 km</text>
+              <text x="482" y="258" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-size="14" font-weight="600">Leg 2 &bull; 1,480 km</text>
+              <text x="718" y="260" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-size="14" font-weight="600">Leg 3 &bull; 1,320 km</text>
+              <text x="952" y="194" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-size="14" font-weight="600">Leg 4 &bull; 640 km</text>
+
+              <g class="map-stop-node is-active" data-stop-id="agra" style="cursor: pointer;">
+                <circle cx="130" cy="270" r="22" fill="rgba(217,119,54,0.28)" />
+                <circle cx="130" cy="270" r="14" fill="#D97736" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="130" y="275" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">1</text>
+                <text x="130" y="314" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">Agra</text>
+                <text x="130" y="334" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13">Uttar Pradesh</text>
+              </g>
+
+              <g class="map-stop-node" data-stop-id="delhi" style="cursor: pointer;">
+                <circle cx="365" cy="150" r="22" fill="rgba(255,255,255,0.12)" />
+                <circle cx="365" cy="150" r="14" fill="#16191D" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="365" y="155" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">2</text>
+                <text x="365" y="102" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">Delhi</text>
+                <text x="365" y="121" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13">Delhi NCR</text>
+              </g>
+
+              <g class="map-stop-node" data-stop-id="goa" style="cursor: pointer;">
+                <circle cx="600" cy="320" r="22" fill="rgba(255,255,255,0.12)" />
+                <circle cx="600" cy="320" r="14" fill="#16191D" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="600" y="325" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">3</text>
+                <text x="600" y="364" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">Goa</text>
+                <text x="600" y="384" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13">Goa Coast</text>
+              </g>
+
+              <g class="map-stop-node" data-stop-id="jaipur" style="cursor: pointer;">
+                <circle cx="835" cy="155" r="22" fill="rgba(255,255,255,0.12)" />
+                <circle cx="835" cy="155" r="14" fill="#16191D" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="835" y="160" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">4</text>
+                <text x="835" y="102" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">Jaipur</text>
+                <text x="835" y="121" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13">Rajasthan</text>
+              </g>
+
+              <g class="map-stop-node" data-stop-id="rishikesh" style="cursor: pointer;">
+                <circle cx="1070" cy="270" r="22" fill="rgba(255,255,255,0.12)" />
+                <circle cx="1070" cy="270" r="14" fill="#16191D" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="1070" y="275" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">5</text>
+                <text x="1070" y="314" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">Rishikesh</text>
+                <text x="1070" y="334" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="13">Uttarakhand</text>
+              </g>
+            </svg>
           </div>
 
-          <aside class="map-inspector">
+          <aside id="map-inspector-panel" class="map-inspector" aria-live="polite">
             <div>
-              <span id="inspector-category" class="eyebrow">STOP 1 • PUBLISHED STORY • HERITAGE</span>
-              <h3 id="inspector-title" class="heading-lg" style="font-size:1.5rem;color:#FFFFFF;">Patan Stepwells</h3>
-              <p id="inspector-location" style="margin-top:4px;color:rgba(255,255,255,0.72);font-size:0.9rem;">Patan, Gujarat • Est. ₹1,600/day</p>
-              <p id="inspector-excerpt" style="margin-top:12px;color:rgba(255,255,255,0.86);font-size:0.95rem;">
-                Morning trail through carved stone stepwells, old lanes, and craft pockets.
+              <span class="eyebrow" id="inspector-badge">STOP 1 &bull; PUBLISHED STORY &bull; HERITAGE</span>
+              <h3 id="inspector-title" style="margin: 4px 0; font-size: 1.35rem;">Agra</h3>
+              <p id="inspector-meta" class="meta-text" style="margin: 0 0 10px;">Uttar Pradesh &bull; Est. &#8377;1,800/day</p>
+              <p id="inspector-summary" style="margin: 0; font-size: 0.92rem; color: rgba(255,255,255,0.88);">
+                Early-morning riverside walks, marble courtyards, and calm heritage lanes in Agra.
               </p>
             </div>
 
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button type="button" id="inspector-blog-link" class="btn btn-ghost--dark btn-sm">Read Route Note</button>
-              <button type="button" id="inspector-budget-btn" class="btn btn-primary btn-sm">Use Daily Budget</button>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="read-route-note-btn" class="btn-ghost">Read Route Note</button>
+              <button type="button" id="use-daily-budget-btn" class="btn-accent">Use Daily Budget</button>
             </div>
           </aside>
         </div>
 
-        <div id="story-reader-box" class="story-reader" hidden>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;">
-            <div>
-              <span id="story-reader-meta" class="eyebrow">ROUTE NOTE</span>
-              <h3 id="story-reader-title" class="heading-md" style="color:#FFFFFF;"></h3>
-            </div>
-            <button type="button" id="close-story-reader" class="btn btn-ghost--dark btn-sm">Close</button>
-          </div>
-          <p id="story-reader-body" style="color:rgba(255,255,255,0.84);"></p>
-        </div>
+        <div id="route-stop-strip" class="route-strip" aria-label="Route Stops"></div>
 
-        <div id="route-timeline-strip" class="route-strip"></div>
+        <div id="map-story-reader" class="story-reader" hidden></div>
       </div>
     </section>
 
-    <!-- Money & Split Suite (#F7F8FA Light Editorial + #FFFFFF Card) -->
-    <section id="money-suite" class="roam-section">
+    <!-- 3-TAB BUDGET PLANNER, EXPENSE TRACKER & ROOM/GROUP SPLIT -->
+    <section id="money-suite" class="roam-section" aria-labelledby="money-heading">
       <div class="roam-container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">MONEY &amp; SPLIT SUITE</span>
-            <h2 class="heading-lg">Budget, track expenses, and split rooms cleanly.</h2>
+            <span class="eyebrow">BUDGET, EXPENSES &amp; GROUP SPLIT</span>
+            <h2 id="money-heading" class="heading-lg">Plan trip budgets, track expenses, and settle room splits.</h2>
           </div>
         </div>
 
         <div class="suite-panel">
-          <div class="suite-tabs">
-            <button type="button" class="tab-btn is-active" data-suite-tab="calculator">Budget Calculator</button>
-            <button type="button" class="tab-btn" data-suite-tab="expenses">Expense Tracker</button>
-            <button type="button" class="tab-btn" data-suite-tab="split">Room / Group Split</button>
+          <div class="suite-tabs" role="tablist" aria-label="Budget and Split Tools">
+            <button type="button" class="pill-btn is-active" role="tab" aria-selected="true" data-tool-tab="budget">Budget Planner</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tool-tab="expenses">Expense Tracker</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-tool-tab="split">Room / Group Split</button>
           </div>
 
-          <div id="tab-calculator" class="suite-tab-panel">
-            <div class="field-grid">
+          <!-- TAB 1: BUDGET PLANNER -->
+          <div id="panel-budget" class="tool-panel" data-tool-panel="budget">
+            <div class="tool-inputs-grid">
               <div class="field-group">
-                <label for="calc-days">Days</label>
-                <input id="calc-days" type="number" min="1" value="4" class="roam-input mono-num" />
+                <label for="bp-days">Trip Days</label>
+                <input id="bp-days" type="number" min="1" max="90" value="4" />
               </div>
               <div class="field-group">
-                <label for="calc-daily-cost">Est. Daily Cost (₹)</label>
-                <input id="calc-daily-cost" type="number" min="0" step="100" value="2200" class="roam-input mono-num" />
+                <label for="bp-stay-cost">Daily Stay Cost (&#8377;)</label>
+                <input id="bp-stay-cost" type="number" min="0" step="100" value="1400" />
               </div>
               <div class="field-group">
-                <label for="calc-buffer">Transit &amp; Stay Buffer (₹)</label>
-                <input id="calc-buffer" type="number" min="0" step="100" value="3000" class="roam-input mono-num" />
+                <label for="bp-food-transit-cost">Daily Food / Transport Cost (&#8377;)</label>
+                <input id="bp-food-transit-cost" type="number" min="0" step="50" value="900" />
               </div>
               <div class="field-group">
-                <label for="calc-travelers">Travelers</label>
-                <input id="calc-travelers" type="number" min="1" value="2" class="roam-input mono-num" />
+                <label for="bp-travelers">Travelers</label>
+                <input id="bp-travelers" type="number" min="1" max="30" value="2" />
               </div>
             </div>
-            <div class="stat-strip">
-              <div class="stat-box">
-                <div class="stat-box__label">Estimated Total</div>
-                <div id="calc-total-out" class="stat-box__value mono-num">₹11,800</div>
+
+            <div class="suite-grid">
+              <div class="stat-card">
+                <div class="stat-label">Total Trip Cost</div>
+                <div id="bp-total-out" class="stat-value">&#8377;9,200</div>
               </div>
-              <div class="stat-box">
-                <div class="stat-box__label">Per Traveler</div>
-                <div id="calc-per-person-out" class="stat-box__value mono-num">₹5,900</div>
+              <div class="stat-card">
+                <div class="stat-label">Per-Person Total</div>
+                <div id="bp-per-person-out" class="stat-value">&#8377;4,600</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Daily Average</div>
+                <div id="bp-daily-avg-out" class="stat-value">&#8377;2,300/day</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Room / Stay Share</div>
+                <div id="bp-stay-share-out" class="stat-value">&#8377;2,800/person</div>
               </div>
             </div>
           </div>
 
-          <div id="tab-expenses" class="suite-tab-panel" hidden>
-            <div class="field-grid">
+          <!-- TAB 2: EXPENSE TRACKER -->
+          <div id="panel-expenses" class="tool-panel" data-tool-panel="expenses" hidden>
+            <form id="expense-form" class="expense-form-grid">
               <div class="field-group">
-                <label for="exp-title">Expense Note</label>
-                <input id="exp-title" type="text" placeholder="e.g., Local train & tea" class="roam-input" />
+                <label for="exp-title">Title / Item</label>
+                <input id="exp-title" type="text" placeholder="e.g. Train tickets, lunch, room deposit" required />
               </div>
               <div class="field-group">
-                <label for="exp-amount">Amount (₹)</label>
-                <input id="exp-amount" type="number" min="1" placeholder="650" class="roam-input mono-num" />
+                <label for="exp-category">Category</label>
+                <select id="exp-category">
+                  <option value="Stay">Stay</option>
+                  <option value="Food">Food</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Activities">Activities</option>
+                  <option value="Other">Other</option>
+                </select>
               </div>
-              <div style="align-self:end;">
-                <button type="button" id="add-exp-btn" class="btn btn-primary" style="width:100%;height:42px;">Add Expense</button>
+              <div class="field-group">
+                <label for="exp-amount">Amount (&#8377;)</label>
+                <input id="exp-amount" type="number" min="1" step="1" placeholder="1200" required />
+              </div>
+              <div class="field-group">
+                <label for="exp-paid-by">Paid By Person</label>
+                <input id="exp-paid-by" type="text" placeholder="e.g. Aarav" required />
+              </div>
+              <button type="submit" class="btn-accent">Add Expense</button>
+            </form>
+
+            <div class="suite-grid">
+              <div class="stat-card">
+                <div class="stat-label">Live Total Spent</div>
+                <div id="exp-total-spent-out" class="stat-value">&#8377;0</div>
+              </div>
+              <div class="stat-card" style="grid-column: span 3;">
+                <div class="stat-label">Category Breakdown</div>
+                <div id="exp-category-breakdown" class="category-breakdown-list">No expenses logged yet.</div>
               </div>
             </div>
-            <div class="stat-strip">
-              <div class="stat-box">
-                <div class="stat-box__label">Logged Expenses</div>
-                <div id="exp-total-out" class="stat-box__value mono-num">₹0</div>
-              </div>
-            </div>
-            <ul id="exp-list" class="item-list"></ul>
+
+            <div id="expense-list-items" class="bucket-list-items"></div>
           </div>
 
-          <div id="tab-split" class="suite-tab-panel" hidden>
-            <div class="field-grid">
+          <!-- TAB 3: ROOM / GROUP SPLIT -->
+          <div id="panel-split" class="tool-panel" data-tool-panel="split" hidden>
+            <div class="tool-inputs-grid">
               <div class="field-group">
-                <label for="split-bill">Shared Stay / Bill (₹)</label>
-                <input id="split-bill" type="number" min="0" value="4800" class="roam-input mono-num" />
+                <label for="split-rooms">Number of Rooms</label>
+                <input id="split-rooms" type="number" min="0" max="20" value="1" />
               </div>
               <div class="field-group">
-                <label for="split-people">Split Between (People)</label>
-                <input id="split-people" type="number" min="1" value="3" class="roam-input mono-num" />
+                <label for="split-nights">Nights</label>
+                <input id="split-nights" type="number" min="0" max="60" value="3" />
+              </div>
+              <div class="field-group">
+                <label for="split-room-rate">Rate per Room / Night (&#8377;)</label>
+                <input id="split-room-rate" type="number" min="0" step="100" value="2400" />
+              </div>
+              <div class="field-group">
+                <label for="split-include-expenses">Include Tab 2 Expenses?</label>
+                <select id="split-include-expenses">
+                  <option value="yes">Yes — Include Tracked Expenses</option>
+                  <option value="no">No — Room Cost Only</option>
+                </select>
               </div>
             </div>
-            <div class="stat-strip">
-              <div class="stat-box">
-                <div class="stat-box__label">Each Person Pays</div>
-                <div id="split-each-out" class="stat-box__value mono-num">₹1,600</div>
+
+            <div class="member-bar">
+              <div class="field-group" style="flex: 1; min-width: 180px;">
+                <label for="split-member-name">Add Group Member</label>
+                <input id="split-member-name" type="text" placeholder="e.g. Kavya" />
+              </div>
+              <button type="button" id="split-add-member-btn" class="btn-ghost btn-ghost--light">Add Member</button>
+              <div id="split-members-chips" class="member-chips"></div>
+            </div>
+
+            <div class="suite-grid">
+              <div class="stat-card">
+                <div class="stat-label">Combined Split Pool</div>
+                <div id="split-pool-out" class="stat-value">&#8377;7,200</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Exact Share / Person</div>
+                <div id="split-share-out" class="stat-value">&#8377;3,600</div>
+              </div>
+              <div class="stat-card" style="grid-column: span 2;">
+                <div class="stat-label">Who Owes Whom</div>
+                <div id="split-settlements-out" class="settlement-list"></div>
               </div>
             </div>
           </div>
@@ -307,306 +514,146 @@
       </div>
     </section>
 
-    <!-- Bucket List & Partners (#F7F8FA Light Editorial) -->
-    <section id="bucket-list" class="roam-section" style="padding-top:0;">
+    <!-- STANDALONE BUCKET LIST (Queued Stops Only) -->
+    <section id="bucket-list" class="roam-section" aria-labelledby="bucket-heading">
       <div class="roam-container">
         <div class="section-head">
           <div>
             <span class="eyebrow">BUCKET LIST</span>
-            <h2 class="heading-lg">Routes &amp; stops queued for upcoming trips.</h2>
+            <h2 id="bucket-heading" class="heading-lg">Routes &amp; stops queued for upcoming trips.</h2>
           </div>
         </div>
 
         <div class="suite-panel">
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <input id="bucket-input" type="text" class="roam-input" style="flex:1;min-width:220px;" placeholder="Add Destination or Trail (e.g., Saputara monsoon walk)" />
-            <button type="button" id="add-bucket-btn" class="btn btn-primary">Add to Bucket List</button>
+          <form id="bucket-add-form" class="bucket-add-row">
+            <div class="field-group" style="flex: 1; min-width: 220px;">
+              <label for="bucket-input">Queue a Route or Stop</label>
+              <input id="bucket-input" type="text" placeholder="e.g. Rishikesh river trail, Udaipur stepwells..." required />
+            </div>
+            <button type="submit" class="btn-accent">Add Stop</button>
+          </form>
+
+          <div id="bucket-items-list" class="bucket-list-items"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAVEL PARTNERS & CURATED TRIP PACKAGES -->
+    <section id="partners" class="roam-section" aria-labelledby="partners-heading">
+      <div class="roam-container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">CURATED TRIP PACKAGES &amp; PARTNERS</span>
+            <h2 id="partners-heading" class="heading-lg">Book vetted routes with trusted travel partners.</h2>
+            <p class="muted-copy">Some links below are affiliate links—booking through them supports this site at no extra cost to you.</p>
           </div>
-          <ul id="bucket-list-items" class="item-list"></ul>
         </div>
 
-        <div id="partners" class="grid-2" style="margin-top:24px;">
-          <div class="roam-card">
-            <span class="eyebrow">AFFILIATES &amp; PARTNERS</span>
-            <h3 class="heading-md">Stays, Gear &amp; Travel Collaborations</h3>
-            <p class="meta-text">Affiliate collaborations, curated stays, and gear partnerships tailored to slow, route-focused travel.</p>
-            <div><a href="#roam-map" class="btn btn-ghost btn-sm">Explore Map</a></div>
+        <div id="affiliate-packages-grid" class="packages-grid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT EMAIL SECTION -->
+    <section id="contact" class="roam-section" aria-labelledby="contact-heading">
+      <div class="roam-container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">CONTACT</span>
+            <h2 id="contact-heading" class="heading-lg">Send a note about a route, story, or collaboration.</h2>
           </div>
-          <div class="roam-card">
-            <span class="eyebrow">EDITORIAL STRUCTURE</span>
-            <h3 class="heading-md">Designed to Grow With Your Routes</h3>
-            <p class="meta-text">Sections stay clean and structured as you add new destinations and guides from WordPress over time.</p>
-            <div><a href="#bucket-list" class="btn btn-ghost btn-sm">Open Bucket List</a></div>
-          </div>
+        </div>
+
+        <div class="suite-panel">
+          <form id="roam-contact-form" novalidate>
+            <div class="contact-form-grid">
+              <div class="field-group">
+                <label for="contact-name">Name *</label>
+                <input id="contact-name" name="name" type="text" placeholder="Your name" required />
+              </div>
+
+              <div class="field-group">
+                <label for="contact-email">Email *</label>
+                <input id="contact-email" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+
+              <div class="field-group contact-field-full">
+                <label for="contact-subject">Subject</label>
+                <input id="contact-subject" name="subject" type="text" placeholder="Route suggestion, story pitch, or question" />
+              </div>
+
+              <div class="field-group contact-field-full">
+                <label for="contact-message">Message *</label>
+                <textarea id="contact-message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+              </div>
+            </div>
+
+            <div class="contact-actions-row">
+              <button type="submit" id="contact-submit-btn" class="btn-accent">Send Message</button>
+              <a id="contact-mailto-link" href="mailto:hello@universalroam.com" class="btn-ghost btn-ghost--light">
+                Open Email App
+              </a>
+            </div>
+
+            <div id="contact-form-status" class="contact-status" role="status" aria-live="polite" hidden></div>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="roam-footer">
-    <div class="roam-container roam-footer__inner">
-      <span class="roam-brand" style="color:#14181F;">
-        <span class="roam-brand__dot" aria-hidden="true"></span>
-        <span>UniversalRoam</span>
-      </span>
-      <ul class="roam-footer__links">
-        <li><a href="#stories">Stories</a></li>
-        <li><a href="#roam-map">Roam Map</a></li>
-        <li><a href="#money-suite">Budget &amp; Split</a></li>
-        <li><a href="#bucket-list">Bucket List</a></li>
-      </ul>
-    </div>
-  </footer>
+  <!-- RIGHT-SIDE SLIDE-OVER UNIVERSAL ROAM ASSISTANT DRAWER -->
+  <button
+    type="button"
+    id="ai-floating-btn"
+    class="ai-floating-btn"
+    data-open-ai-drawer="true"
+    aria-label="Open Universal Roam Assistant"
+  >
+    Universal Roam Assistant
+  </button>
 
-  <!-- AI Route Drawer -->
-  <aside id="ai-drawer" class="ai-drawer" aria-label="AI Route Assistant">
-    <div class="ai-drawer__head">
+  <div id="ai-drawer-backdrop" class="ai-drawer-backdrop" hidden></div>
+
+  <aside
+    id="ai-assistant-drawer"
+    class="ai-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ai-drawer-title"
+    hidden
+  >
+    <div class="ai-drawer-header">
       <div>
-        <span class="eyebrow" style="margin-bottom:2px;">ROUTE COPILOT</span>
-        <div class="heading-md">UniversalRoam Assistant</div>
+        <span class="eyebrow" style="margin-bottom: 2px;">ROUTE COPILOT</span>
+        <h2 id="ai-drawer-title" style="margin: 0; font-size: 1.08rem; color: #14181F;">Universal Roam Assistant</h2>
       </div>
-      <button type="button" id="close-ai-drawer" class="btn btn-ghost btn-sm">Close</button>
+      <button type="button" id="ai-drawer-close" class="ai-close-btn" aria-label="Close Universal Roam Assistant">&times;</button>
     </div>
-    <div id="ai-messages" class="ai-drawer__messages">
-      <div class="ai-msg ai-msg--assistant">
-        Ask me about route pacing, daily budgets, or jump straight to a stop on the map.
+
+    <div id="ai-drawer-messages" class="ai-drawer-messages" aria-live="polite">
+      <div class="ai-msg ai-msg--bot">
+        Ask me about route stops (Agra, Delhi, Goa, Jaipur, Rishikesh), daily pacing, or budgeting tips.
       </div>
     </div>
-    <form id="ai-form" class="ai-drawer__foot">
-      <input id="ai-input" type="text" class="roam-input" placeholder="e.g., 3 day budget for Matheran" required />
-      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+
+    <form id="ai-drawer-form" class="ai-drawer-input-bar">
+      <input
+        id="ai-drawer-input"
+        type="text"
+        placeholder="Ask about a route or stop..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn-accent">Send</button>
     </form>
   </aside>
 
-  <script>
-    /* ==========================================================================
-       DEFAULT TRAVEL PHOTOGRAPHY FALLBACKS + WORDPRESS FEATURED IMAGE SYNC
-       ========================================================================== */
-    const DEFAULT_IMAGES = {
-      hero: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80',
-      mapBg: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80',
-      card1: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80',
-      card2: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
-      card3: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1000&q=80',
-      genericFallback: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80'
-    };
+  <footer class="roam-footer">
+    <div class="roam-container footer-inner">
+      <span>&copy; universalroam.com</span>
+    </div>
+  </footer>
 
-    function getPostFeaturedImage(post, fallbackKey) {
-      return (
-        post?._embedded?.['wp:featuredmedia']?.[0]?.source_url ||
-        post?.featured_image_url ||
-        DEFAULT_IMAGES[fallbackKey] ||
-        DEFAULT_IMAGES.genericFallback
-      );
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function stripHtml(html) {
-      const tmp = document.createElement('div');
-      tmp.innerHTML = html || '';
-      return (tmp.textContent || tmp.innerText || '').trim();
-    }
-
-    (function () {
-      // Navbar scroll state (transparent over Hero -> solid #FFFFFF after 40px)
-      const header = document.getElementById('roam-header');
-      function handleHeaderScroll() {
-        if (!header) return;
-        header.classList.toggle('is-scrolled', window.scrollY > 40);
-      }
-      window.addEventListener('scroll', handleHeaderScroll, { passive: true });
-      handleHeaderScroll();
-
-      // Auto-load latest WordPress posts when running on a WP domain with REST API
-      const storiesGrid = document.getElementById('stories-grid');
-      if (storiesGrid && window.location.protocol.startsWith('http') && !window.location.hostname.includes('localhost')) {
-        fetch('/wp-json/wp/v2/posts?_embed&per_page=3')
-          .then((res) => (res.ok ? res.json() : null))
-          .then((posts) => {
-            if (!Array.isArray(posts) || posts.length === 0) return;
-            const fallbackKeys = ['card1', 'card2', 'card3'];
-            storiesGrid.innerHTML = posts.map((post, i) => {
-              const title = stripHtml(post.title?.rendered || 'Route Story');
-              const excerpt = stripHtml(post.excerpt?.rendered || '').slice(0, 120) || 'Read the full route guide and pacing notes.';
-              const imgUrl = getPostFeaturedImage(post, fallbackKeys[i % fallbackKeys.length]);
-              const link = post.link || '#roam-map';
-              return `
-                <article class="editorial-card">
-                  <img
-                    class="editorial-card__img"
-                    src="${escapeHtml(imgUrl)}"
-                    alt="${escapeHtml(title)}"
-                    loading="lazy"
-                    onerror="this.onerror=null;this.src='${DEFAULT_IMAGES.genericFallback}';"
-                  />
-                  <div class="editorial-card__scrim" aria-hidden="true"></div>
-                  <div class="editorial-card__body">
-                    <span class="eyebrow">0${i + 1} • PUBLISHED GUIDE</span>
-                    <h3 class="heading-md">${escapeHtml(title)}</h3>
-                    <p class="editorial-card__excerpt">${escapeHtml(excerpt)}</p>
-                    <div style="margin-top:6px;">
-                      <a href="${escapeHtml(link)}" class="btn btn-ghost--hero btn-sm">Read Guide</a>
-                    </div>
-                  </div>
-                </article>
-              `;
-            }).join('');
-          })
-          .catch(() => {
-            // Keep default photographic cards seamlessly on failure
-          });
-      }
-
-      // Suite Tabs
-      document.querySelectorAll('[data-suite-tab]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-suite-tab]').forEach((b) => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
-          const tab = btn.getAttribute('data-suite-tab');
-          document.querySelectorAll('.suite-tab-panel').forEach((panel) => {
-            panel.hidden = panel.id !== `tab-${tab}`;
-          });
-        });
-      });
-
-      // Budget Calculator
-      const daysEl = document.getElementById('calc-days');
-      const dailyEl = document.getElementById('calc-daily-cost');
-      const bufferEl = document.getElementById('calc-buffer');
-      const travEl = document.getElementById('calc-travelers');
-      const totalOut = document.getElementById('calc-total-out');
-      const perPersonOut = document.getElementById('calc-per-person-out');
-
-      function recalcBudget() {
-        const days = Math.max(1, Number(daysEl.value) || 1);
-        const daily = Math.max(0, Number(dailyEl.value) || 0);
-        const buffer = Math.max(0, Number(bufferEl.value) || 0);
-        const trav = Math.max(1, Number(travEl.value) || 1);
-        const total = days * daily + buffer;
-        const perPerson = Math.round(total / trav);
-        totalOut.textContent = `₹${total.toLocaleString('en-IN')}`;
-        perPersonOut.textContent = `₹${perPerson.toLocaleString('en-IN')}`;
-      }
-      [daysEl, dailyEl, bufferEl, travEl].forEach((el) => el.addEventListener('input', recalcBudget));
-      recalcBudget();
-
-      // Expenses
-      const expTitle = document.getElementById('exp-title');
-      const expAmount = document.getElementById('exp-amount');
-      const addExpBtn = document.getElementById('add-exp-btn');
-      const expList = document.getElementById('exp-list');
-      const expTotalOut = document.getElementById('exp-total-out');
-      let expTotal = 0;
-
-      addExpBtn.addEventListener('click', () => {
-        const note = expTitle.value.trim() || 'Trip expense';
-        const amt = Number(expAmount.value) || 0;
-        if (amt <= 0) return;
-        expTotal += amt;
-        expTotalOut.textContent = `₹${expTotal.toLocaleString('en-IN')}`;
-        const li = document.createElement('li');
-        li.className = 'item-row';
-        li.innerHTML = `<span>${escapeHtml(note)}</span><strong class="mono-num">₹${amt.toLocaleString('en-IN')}</strong>`;
-        expList.prepend(li);
-        expTitle.value = '';
-        expAmount.value = '';
-      });
-
-      // Split
-      const splitBill = document.getElementById('split-bill');
-      const splitPeople = document.getElementById('split-people');
-      const splitEachOut = document.getElementById('split-each-out');
-      function recalcSplit() {
-        const bill = Math.max(0, Number(splitBill.value) || 0);
-        const people = Math.max(1, Number(splitPeople.value) || 1);
-        splitEachOut.textContent = `₹${Math.round(bill / people).toLocaleString('en-IN')}`;
-      }
-      splitBill.addEventListener('input', recalcSplit);
-      splitPeople.addEventListener('input', recalcSplit);
-      recalcSplit();
-
-      // Bucket List
-      const bucketInput = document.getElementById('bucket-input');
-      const addBucketBtn = document.getElementById('add-bucket-btn');
-      const bucketListEl = document.getElementById('bucket-list-items');
-      const defaults = [
-        'Spiti Valley monsoon-safe window planning',
-        'Kutch white desert winter evening walk',
-        'Udaipur slow lakefront & old lanes'
-      ];
-
-      function appendBucketItem(text) {
-        const li = document.createElement('li');
-        li.className = 'item-row';
-        const span = document.createElement('span');
-        span.textContent = text;
-        const del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'btn btn-ghost btn-sm';
-        del.textContent = 'Remove';
-        del.addEventListener('click', () => li.remove());
-        li.append(span, del);
-        bucketListEl.appendChild(li);
-      }
-
-      defaults.forEach(appendBucketItem);
-      addBucketBtn.addEventListener('click', () => {
-        const val = bucketInput.value.trim();
-        if (!val) return;
-        appendBucketItem(val);
-        bucketInput.value = '';
-      });
-
-      // Search Bar sync
-      const searchForm = document.getElementById('quick-route-search');
-      searchForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const q = (document.getElementById('search-destination').value || '').toLowerCase();
-        const days = Math.max(1, Number(document.getElementById('search-days').value) || 4);
-        daysEl.value = days;
-
-        if (q.includes('mumbai')) dailyEl.value = 2600;
-        else if (q.includes('matheran')) dailyEl.value = 2200;
-        else if (q.includes('patan')) dailyEl.value = 1600;
-        else if (q.includes('saputara')) dailyEl.value = 2000;
-        else if (q.includes('kutch')) dailyEl.value = 2400;
-        recalcBudget();
-
-        document.getElementById('roam-map').scrollIntoView({ behavior: 'smooth' });
-      });
-
-      // AI Drawer
-      const drawer = document.getElementById('ai-drawer');
-      document.getElementById('open-ai-drawer').addEventListener('click', () => drawer.classList.add('is-open'));
-      document.getElementById('close-ai-drawer').addEventListener('click', () => drawer.classList.remove('is-open'));
-
-      document.getElementById('ai-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = document.getElementById('ai-input');
-        const msgBox = document.getElementById('ai-messages');
-        const text = input.value.trim();
-        if (!text) return;
-
-        const userMsg = document.createElement('div');
-        userMsg.className = 'ai-msg ai-msg--user';
-        userMsg.textContent = text;
-        msgBox.appendChild(userMsg);
-
-        const botMsg = document.createElement('div');
-        botMsg.className = 'ai-msg ai-msg--assistant';
-        botMsg.textContent = 'Tip: Pick any stop on the Roam Map to load its daily estimate directly into the Budget Calculator.';
-        msgBox.appendChild(botMsg);
-
-        input.value = '';
-        msgBox.scrollTop = msgBox.scrollHeight;
-      });
-    })();
-  </script>
   <script src="js/map.js"></script>
 </body>
 </html>
