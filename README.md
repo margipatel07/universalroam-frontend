@@ -28,8 +28,7 @@ UniversalRoam is built as a custom web experience rather than a stock template l
 - **Server / Integration:** PHP (`page-universalroam.php`), WordPress-connected domain setup
 - **Hosting & Caching:** Hostinger, LiteSpeed Cache
 
-## Planned Improvements
+## Planned Features
 
-- [ ] Refine floating assistant button placement on shorter mobile screens so it never overlaps form actions.
-- [ ] Split inline styles and scripts into cleaner, versioned files as features expand.
-- [ ] Add broader cross-browser visual checks for mobile drawers and map states.
+- **Dedicated Blog Archive (`/blog`):** A separate page to publish and organize full travel guides with pagination, categories, and route filters — keeping the home page clean and focused.
+- **SEO & Structured Content Architecture:** Adding clean schema markup, semantic heading hierarchy, fast-loading image optimization, and dedicated informational pages (`About`, `Privacy Policy`) to improve search visibility and site credibility.
